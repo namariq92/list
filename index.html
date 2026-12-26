@@ -137,6 +137,15 @@ button { cursor: pointer; border: none; background: none; }
 }
 .seg-btn.active { background: var(--accent); color: var(--accent-text); }
 
+.sort-select {
+  height: 40px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 0 10px; font-size: 12px; font-weight: 800; outline: none;
+  flex-shrink: 0; cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.sort-select:focus { border-color: var(--accent); }
+
 .utility-bottom {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
@@ -393,7 +402,9 @@ button { cursor: pointer; border: none; background: none; }
     "whatsapp": "9647741789600",
     "adminPin": "920221",
     "defaultLayout": "3-portrait",
-    "allowCustomerLayout": false,
+    "allowCustomerLayout": true,
+    "defaultSort": "alpha-asc",
+    "allowCustomerSort": true,
     "minsPerGame": 20,
     "prepMins": 10,
     "defaultThemeId": "psclassic"
@@ -451,6 +462,596 @@ button { cursor: pointer; border: none; background: none; }
     }
   ],
   "games": [
+    {
+      "id": "g1798280306398",
+      "title": "World War Z Aftermath",
+      "code": "CUSA14046",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA14046.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280282045",
+      "title": "WATCH_DOGS® 2",
+      "code": "CUSA06328",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA06328.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280256942",
+      "title": "Uncharted™: The Lost Legacy",
+      "code": "CUSA07875",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA07875.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280236590",
+      "title": "Uncharted™ 4",
+      "code": "CUSA00918",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA00918.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280182943",
+      "title": "Rise of the Tomb Raider",
+      "code": "CUSA05720",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA05720.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280153887",
+      "title": "The Evil Within® 2",
+      "code": "CUSA06164",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA06164.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280132647",
+      "title": "The Evil Within",
+      "code": "CUSA00375",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA00375.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280059732",
+      "title": "TEKKEN™7",
+      "code": "CUSA06014",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA06014.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280032544",
+      "title": "Sonic Mania",
+      "code": "CUSA07023",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA07023.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798280002913",
+      "title": "SONIC FORCES",
+      "code": "CUSA05674",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA05674.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279939498",
+      "title": "Sniper Elite 4",
+      "code": "CUSA04099",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA04099.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279916338",
+      "title": "Sniper Elite 3",
+      "code": "CUSA00378",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA00378.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279889746",
+      "title": "RESIDENT EVIL 7 biohazard",
+      "code": "CUSA03842",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA03842.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279819491",
+      "title": "Resident Evil Collection By Mustafa star",
+      "code": "CUSA03178",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA03178.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279777635",
+      "title": "eFootball PES 2020",
+      "code": "CUSA14918",
+      "categoryId": "ps4",
+      "genre": "رياضة",
+      "image": "images/ps4/CUSA14918.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279728724",
+      "title": "PRO EVOLUTION SOCCER 2018",
+      "code": "CUSA08282",
+      "categoryId": "ps4",
+      "genre": "رياضة",
+      "image": "images/ps4/CUSA08282.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279696244",
+      "title": "Outlast",
+      "code": "CUSA00409",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA00409.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279671021",
+      "title": "Outlast 2",
+      "code": "CUSA06633",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA06633.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279645093",
+      "title": "NieR:Automata",
+      "code": "CUSA04480",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA04480.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279614917",
+      "title": "Need for Speed™ Rivals",
+      "code": "CUSA00168",
+      "categoryId": "ps4",
+      "genre": "سباقات",
+      "image": "images/ps4/CUSA00168.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279595909",
+      "title": "Need for Speed™ Payback",
+      "code": "CUSA05986",
+      "categoryId": "ps4",
+      "genre": "سباقات",
+      "image": "images/ps4/CUSA05986.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279529247",
+      "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM TRILOGY",
+      "code": "CUSA06291",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA06291.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279484143",
+      "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4 ROAD TO BORUTO",
+      "code": "CUSA06210",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA06210.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279461864",
+      "title": "Motorcycle Club",
+      "code": "CUSA01170",
+      "categoryId": "ps4",
+      "genre": "سباقات",
+      "image": "images/ps4/CUSA01170.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279424936",
+      "title": "MotoGP™17",
+      "code": "",
+      "categoryId": "ps4",
+      "genre": "سباقات",
+      "image": "",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279405751",
+      "title": "Mortal Kombat XL",
+      "code": "CUSA03679",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA03679.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279378819",
+      "title": "Minecraft",
+      "code": "CUSA00265",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA00265.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279336000",
+      "title": "Metro Redux",
+      "code": "CUSA00593",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA00593.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279297729",
+      "title": "Mario Mania",
+      "code": "CUSA99999",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA99999.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279210866",
+      "title": "Mafia III",
+      "code": "CUSA03617",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA03617.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279189562",
+      "title": "Mad Max",
+      "code": "CUSA00054",
+      "categoryId": "ps4",
+      "genre": "عالم مفتوح",
+      "image": "images/ps4/CUSA00054.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279161554",
+      "title": "Like a Dragon: Ishin!",
+      "code": "CUSA32174",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA32174.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279091234",
+      "title": "LEGO® Batman™ 3: Beyond Gotham",
+      "code": "CUSA00579",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA00579.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279052236",
+      "title": "inFAMOUS™ First Light",
+      "code": "CUSA00897",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA00897.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279022022",
+      "title": "inFAMOUS Second Son™",
+      "code": "CUSA00223",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA00223.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798279000668",
+      "title": "Horizon Zero Dawn™",
+      "code": "CUSA07319",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA07319.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278974086",
+      "title": "HITMAN",
+      "code": "CUSA06535",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA06535.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278928428",
+      "title": "Grand Theft Auto: Vice City – The Definitive Edition",
+      "code": "CUSA26615",
+      "categoryId": "ps4",
+      "genre": "عالم مفتوح",
+      "image": "images/ps4/CUSA26615.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278898309",
+      "title": "Grand Theft Auto: San Andreas – The Definitive Edition",
+      "code": "CUSA26618",
+      "categoryId": "ps4",
+      "genre": "عالم مفتوح",
+      "image": "images/ps4/CUSA26618.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278886605",
+      "title": "Grand Theft Auto V",
+      "code": "CUSA00411",
+      "categoryId": "ps4",
+      "genre": "عالم مفتوح",
+      "image": "images/ps4/CUSA00411.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278849653",
+      "title": "Gran Turismo™Sport",
+      "code": "CUSA02168",
+      "categoryId": "ps4",
+      "genre": "سباقات",
+      "image": "images/ps4/CUSA02168.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278818558",
+      "title": "God of War",
+      "code": "CUSA07410",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA07410.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278770942",
+      "title": "Far Cry® 5",
+      "code": "CUSA05849",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA05849.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278746240",
+      "title": "Far Cry® Primal",
+      "code": "CUSA03309",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA03309.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278707471",
+      "title": "Dying Light: The Following – Enhanced Edition",
+      "code": "CUSA03946",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "image": "images/ps4/CUSA03946.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278629585",
+      "title": "DRAGON BALL XENOVERSE 2",
+      "code": "CUSA05088",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA05088.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278593225",
+      "title": "DRAGON BALL FighterZ",
+      "code": "CUSA08992",
+      "categoryId": "ps4",
+      "genre": "قتال",
+      "image": "images/ps4/CUSA08992.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278460850",
+      "title": "Deadpool",
+      "code": "CUSA03528",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA03528.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278284924",
+      "title": "Deadlight Director's Cut",
+      "code": "CUSA04434",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA04434.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278256492",
+      "title": "Dead Island - Definitive Edition",
+      "code": "CUSA03684",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA03684.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278231972",
+      "title": "Darksiders II Deathinitive Edition",
+      "code": "CUSA02419",
+      "categoryId": "ps4",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps4/CUSA02419.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278153361",
+      "title": "Cuphead",
+      "code": "CUSA20499",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps4/CUSA20499.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278055622",
+      "title": "Crash Bandicoot N. Sane Trilogy",
+      "code": "",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "image": "",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798278025343",
+      "title": "Call of Duty Infinite Warfare",
+      "code": "CUSA05294",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA05294.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798277996743",
+      "title": "Call of Duty®: WWII",
+      "code": "CUSA08631",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA08631.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798277969656",
+      "title": "Call of Duty® Ghosts",
+      "code": "CUSA00025",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA00025.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798277956569",
+      "title": "Call of Duty®: Modern Warfare® Remastered",
+      "code": "CUSA05379",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA05379.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798277901801",
+      "title": "Call of Duty®: Black Ops III",
+      "code": "CUSA02624",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA02624.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798277873664",
+      "title": "Call of Duty®: Advanced Warfare",
+      "code": "CUSA00803",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "image": "images/ps4/CUSA00803.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
     {
       "id": "g1798274442736",
       "title": "BioShock Infinite: The Collection",
@@ -1008,7 +1609,12 @@ button { cursor: pointer; border: none; background: none; }
         <input id="search-box" type="text" class="search-field" placeholder="ابحث باسم اللعبة أو الكود (مثال: GTA، CUSA07410)...">
         <button id="search-clear" type="button" class="search-x hidden" data-action="clear-search">✕</button>
       </div>
-      <div id="layout-bar" class="seg-layout hidden">
+      <select id="sort-select" class="sort-select" aria-label="ترتيب الألعاب">
+        <option value="newest">🕒 الأحدث إضافة</option>
+        <option value="alpha-asc">🔤 أبجدي (A - Z)</option>
+        <option value="alpha-desc">🔤 أبجدي (Z - A)</option>
+      </select>
+      <div id="layout-bar" class="seg-layout">
         <button type="button" class="seg-btn" data-action="set-layout" data-id="1-wide">1 بالعرض</button>
         <button type="button" class="seg-btn" data-action="set-layout" data-id="2-portrait">2 بالطول</button>
         <button type="button" class="seg-btn active" data-action="set-layout" data-id="3-portrait">3 بالطول</button>
@@ -1016,7 +1622,7 @@ button { cursor: pointer; border: none; background: none; }
     </div>
     <div class="utility-bottom">
       <div id="genre-strip" class="genre-strip no-scroll"></div>
-      <span id="results-lbl" class="results-lbl">52 لعبة</span>
+      <span id="results-lbl" class="results-lbl">111 لعبة</span>
     </div>
   </section>
 
@@ -1127,7 +1733,7 @@ button { cursor: pointer; border: none; background: none; }
       <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <div class="panel">
           <div style="font-size:12px;color:var(--muted);font-weight:800">اختر الفئة (الألعاب معزولة لكل فئة):</div>
-          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (52)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (0) • محجوبة</button></div>
+          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (111)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (0) • محجوبة</button></div>
         </div>
 
         <form id="game-form" class="panel">
@@ -1183,9 +1789,16 @@ button { cursor: pointer; border: none; background: none; }
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب ألعاب بلي 4</strong>
-            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">52 لعبة</span>
+            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">111 لعبة</span>
           </div>
-          <input id="admin-game-search" type="text" class="input" placeholder="بحث داخل هذه الفئة فقط...">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input id="admin-game-search" type="text" class="input" style="flex:1;min-width:150px" placeholder="بحث داخل هذه الفئة فقط...">
+            <select id="admin-game-sort" class="select" style="width:auto;min-width:140px">
+              <option value="newest">🕒 الأحدث إضافة</option>
+              <option value="alpha-asc">🔤 أبجدي (A - Z)</option>
+              <option value="alpha-desc">🔤 أبجدي (Z - A)</option>
+            </select>
+          </div>
           <div id="admin-games-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto"></div>
         </div>
       </div>
@@ -1266,6 +1879,18 @@ button { cursor: pointer; border: none; background: none; }
             <span style="font-size:13px;font-weight:800">السماح للزبون بتغيير أسلوب العرض</span>
             <input id="s-allow-layout" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
           </label>
+          <div>
+            <label class="label" for="s-sort">ترتيب الألعاب الافتراضي</label>
+            <select id="s-sort" class="select">
+              <option value="newest">🕒 الأحدث إضافة (افتراضي)</option>
+              <option value="alpha-asc">🔤 حسب الحروف الأبجدية (A - Z)</option>
+              <option value="alpha-desc">🔤 حسب الحروف الأبجدية العكسي (Z - A)</option>
+            </select>
+          </div>
+          <label class="row-item" style="cursor:pointer">
+            <span style="font-size:13px;font-weight:800">السماح للزبون بتغيير ترتيب الألعاب</span>
+            <input id="s-allow-sort" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+          </label>
           <div class="grid-2">
             <div><label class="label" for="s-mins">مدة تنصيب اللعبة الواحدة (دقائق)</label><input id="s-mins" type="number" min="1" max="180" class="input"></div>
             <div><label class="label" for="s-prep">وقت التجهيز الإضافي (دقائق)</label><input id="s-prep" type="number" min="0" max="120" class="input"></div>
@@ -1284,7 +1909,7 @@ button { cursor: pointer; border: none; background: none; }
     ├── ps3/ (ألعاب بلي 3)
     │   └── GAME0001.jpg
     ├── ps4/ (ألعاب بلي 4)
-    │   └── CUSA03980.jpg
+    │   └── CUSA14046.jpg
     └── ps5/ (ألعاب بلي 5)
         └── GAME0001.jpg
 </pre>
@@ -1306,8 +1931,10 @@ button { cursor: pointer; border: none; background: none; }
   const STORE_KEY = "gameshop_editorial_v9";
   const THEME_KEY = "gameshop_editorial_v9_theme";
   const LAYOUT_KEY = "gameshop_editorial_v9_layout";
+  const SORT_KEY = "gameshop_editorial_v9_sort";
   const GENRES = ["أكشن ومغامرات","حرب وتصويب","سباقات","رياضة","عالم مفتوح","رعب","قتال","أطفال وعائلي"];
   const LAYOUTS = ["1-wide", "2-portrait", "3-portrait"];
+  const SORTS = ["newest", "alpha-asc", "alpha-desc"];
   const COVER_TONES = [
     "linear-gradient(155deg,#1e3a5f,#0a101d)",
     "linear-gradient(155deg,#3b1d5a,#0f0a1a)",
@@ -1401,6 +2028,8 @@ button { cursor: pointer; border: none; background: none; }
         adminPin: String(rs.adminPin || fs.adminPin || "1234"),
         defaultLayout: LAYOUTS.includes(rs.defaultLayout) ? rs.defaultLayout : "2-portrait",
         allowCustomerLayout: rs.allowCustomerLayout !== false,
+        defaultSort: SORTS.includes(rs.defaultSort) ? rs.defaultSort : "newest",
+        allowCustomerSort: rs.allowCustomerSort !== false,
         minsPerGame: clamp(rs.minsPerGame, 1, 180, 15),
         prepMins: clamp(rs.prepMins, 0, 120, 10),
         defaultThemeId: themes.some((t) => t.id === rs.defaultThemeId) ? rs.defaultThemeId : themes[0].id
@@ -1424,6 +2053,7 @@ button { cursor: pointer; border: none; background: none; }
   let activeCatId = "";
   let activeGenre = "الكل";
   let activeLayout = "2-portrait";
+  let activeSort = "newest";
   let activeThemeId = "obsidian";
   let adminCatId = "";
   let editGameId = null;
@@ -1501,6 +2131,25 @@ button { cursor: pointer; border: none; background: none; }
     if (grid) grid.className = "games-grid layout-" + activeLayout;
   }
 
+  function applySort(mode) {
+    activeSort = state.settings.allowCustomerSort && SORTS.includes(mode) ? mode : state.settings.defaultSort;
+    const sel = $("sort-select");
+    if (sel) {
+      sel.classList.toggle("hidden", !state.settings.allowCustomerSort);
+      sel.value = activeSort;
+    }
+  }
+
+  function sortGamesList(arr, mode) {
+    const copy = arr.slice();
+    if (mode === "alpha-asc") {
+      copy.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }));
+    } else if (mode === "alpha-desc") {
+      copy.sort((a, b) => b.title.localeCompare(a.title, undefined, { sensitivity: "base", numeric: true }));
+    }
+    return copy;
+  }
+
   function formatEta(count) {
     if (!count) return "0 دقيقة";
     const mins = count * state.settings.minsPerGame + state.settings.prepMins;
@@ -1555,12 +2204,12 @@ button { cursor: pointer; border: none; background: none; }
         '<button type="button" class="genre-btn ' + (gr === activeGenre ? "active" : "") + '" data-action="pick-genre" data-id="' + esc(gr) + '">' + esc(gr) + ' (' + counts[gr] + ')</button>'
       ).join("");
     }
-
-    const list = (q ? state.games.filter((g) => visIds.has(g.categoryId)) : catGames).filter((g) => {
+    const filtered = (q ? state.games.filter((g) => visIds.has(g.categoryId)) : catGames).filter((g) => {
       if (!q && activeGenre !== "الكل" && g.genre !== activeGenre) return false;
       if (!q) return true;
       return g.title.toLowerCase().includes(q) || g.code.toLowerCase().includes(q);
     });
+    const list = sortGamesList(filtered, activeSort);
 
     if ($("results-lbl")) $("results-lbl").textContent = list.length + " لعبة";
     const grid = $("games-grid");
@@ -1747,7 +2396,9 @@ button { cursor: pointer; border: none; background: none; }
       ).join("");
     }
     const q = $("admin-game-search") ? $("admin-game-search").value.trim().toLowerCase() : "";
-    const list = state.games.filter((g) => g.categoryId === adminCatId && (!q || g.title.toLowerCase().includes(q) || g.code.toLowerCase().includes(q)));
+    const adminSort = $("admin-game-sort") ? $("admin-game-sort").value : "newest";
+    const filteredAdmin = state.games.filter((g) => g.categoryId === adminCatId && (!q || g.title.toLowerCase().includes(q) || g.code.toLowerCase().includes(q)));
+    const list = sortGamesList(filteredAdmin, adminSort);
     if ($("admin-games-heading")) $("admin-games-heading").textContent = "ألعاب " + (cat ? cat.name : "");
     if ($("admin-games-count")) $("admin-games-count").textContent = list.length + " لعبة";
     if ($("admin-games-list")) {
@@ -1849,6 +2500,8 @@ button { cursor: pointer; border: none; background: none; }
     if ($("s-wa")) $("s-wa").value = s.whatsapp;
     if ($("s-layout")) $("s-layout").value = s.defaultLayout;
     if ($("s-allow-layout")) $("s-allow-layout").checked = s.allowCustomerLayout;
+    if ($("s-sort")) $("s-sort").value = s.defaultSort;
+    if ($("s-allow-sort")) $("s-allow-sort").checked = s.allowCustomerSort;
     if ($("s-mins")) $("s-mins").value = s.minsPerGame;
     if ($("s-prep")) $("s-prep").value = s.prepMins;
     if ($("s-pin")) $("s-pin").value = s.adminPin;
@@ -2024,14 +2677,22 @@ button { cursor: pointer; border: none; background: none; }
     } else if (act === "copy-html") {
       copyStr(buildExportHtml(), "تم نسخ كود الملف كاملاً ✓");
     } else if (act === "reset-storage") {
-      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(LAYOUT_KEY); } catch (er) {}
+      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(SORT_KEY); } catch (er) {}
       location.reload();
     }
   });
 
   // أحداث الإدخال والنماذج
   if ($("search-box")) $("search-box").addEventListener("input", renderCatalog);
+  if ($("sort-select")) {
+    $("sort-select").addEventListener("change", (e) => {
+      applySort(e.target.value);
+      try { localStorage.setItem(SORT_KEY, activeSort); } catch (er) {}
+      renderCatalog();
+    });
+  }
   if ($("admin-game-search")) $("admin-game-search").addEventListener("input", renderAdminGames);
+  if ($("admin-game-sort")) $("admin-game-sort").addEventListener("change", renderAdminGames);
 
   if ($("g-code")) {
     $("g-code").addEventListener("input", () => {
@@ -2174,14 +2835,17 @@ button { cursor: pointer; border: none; background: none; }
       s.whatsapp = $("s-wa").value.trim() || s.whatsapp;
       s.defaultLayout = $("s-layout").value;
       s.allowCustomerLayout = $("s-allow-layout").checked;
+      s.defaultSort = $("s-sort") ? $("s-sort").value : "newest";
+      s.allowCustomerSort = $("s-allow-sort") ? $("s-allow-sort").checked : true;
       s.minsPerGame = clamp($("s-mins").value, 1, 180, 15);
       s.prepMins = clamp($("s-prep").value, 0, 120, 10);
       const pin = $("s-pin").value.trim();
       if (pin.length >= 3) s.adminPin = pin;
       saveState();
-      let savedLay = null;
-      try { savedLay = localStorage.getItem(LAYOUT_KEY); } catch (er) {}
+      let savedLay = null, savedSort = null;
+      try { savedLay = localStorage.getItem(LAYOUT_KEY); savedSort = localStorage.getItem(SORT_KEY); } catch (er) {}
       applyLayout(s.allowCustomerLayout ? (savedLay || s.defaultLayout) : s.defaultLayout);
+      applySort(s.allowCustomerSort ? (savedSort || s.defaultSort) : s.defaultSort);
       renderHeader(); renderCatalog(); updateDock(); toast("تم حفظ الإعدادات ✓");
     });
   }
@@ -2189,10 +2853,15 @@ button { cursor: pointer; border: none; background: none; }
   // التشغيل الأولي الآمن
   document.addEventListener("DOMContentLoaded", () => {
     state = loadState();
-    let savedTheme = null, savedLayout = null;
-    try { savedTheme = localStorage.getItem(THEME_KEY); savedLayout = localStorage.getItem(LAYOUT_KEY); } catch (e) {}
+    let savedTheme = null, savedLayout = null, savedSort = null;
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY);
+      savedLayout = localStorage.getItem(LAYOUT_KEY);
+      savedSort = localStorage.getItem(SORT_KEY);
+    } catch (e) {}
     applyTheme(savedTheme || state.settings.defaultThemeId);
     applyLayout(savedLayout || state.settings.defaultLayout);
+    applySort(savedSort || state.settings.defaultSort);
     renderHeader();
     renderCatTabs();
     renderCatalog();
