@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" style="--bg: #060d20; --surface: #0e1a3a; --surface-2: rgba(255,255,255,0.05); --accent: #0070d1; --accent-text: #ffffff; --accent-soft: #0070d122; --text: #f0f7ff; --muted: #94a3b8; --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.2);"><head>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مكتب ميثم سوني | كتالوج الألعاب</title>
@@ -187,9 +188,14 @@ button { cursor: pointer; border: none; background: none; }
   position: relative; width: 100%; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between; padding: 8px;
 }
-.games-grid.layout-2-portrait .poster-media,
-.games-grid.layout-3-portrait .poster-media {
-  width: 100% !important; height: auto !important; aspect-ratio: 2 / 3;
+.poster-media.auto-dim {
+  height: auto; aspect-ratio: auto; min-height: 110px;
+}
+.poster-media.auto-dim img {
+  position: relative; width: 100%; height: auto; display: block;
+}
+.poster-media.auto-dim .poster-top {
+  position: absolute; top: 8px; left: 8px; right: 8px;
 }
 .poster-fallback {
   position: absolute; inset: 0; padding: 12px;
@@ -242,6 +248,7 @@ button { cursor: pointer; border: none; background: none; }
 /* تحسينات وضع 3 بالطول على الهواتف */
 .games-grid.layout-3-portrait .poster-card { border-radius: 10px; }
 .games-grid.layout-3-portrait .poster-media { padding: 5px; }
+.games-grid.layout-3-portrait .poster-media.auto-dim .poster-top { top: 5px; left: 5px; right: 5px; }
 .games-grid.layout-3-portrait .genre-tag { display: none; }
 .games-grid.layout-3-portrait .check-badge { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
 .games-grid.layout-3-portrait .poster-foot { padding: 6px 7px; }
@@ -348,12 +355,13 @@ button { cursor: pointer; border: none; background: none; }
 
 .mini-preview-stage {
   background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 9px;
-  padding: 8px; display: flex; align-items: center; justify-content: center; min-height: 76px;
+  padding: 10px; display: flex; align-items: center; justify-content: center; min-height: 104px;
 }
 .mini-preview-box {
   background: linear-gradient(135deg, var(--accent), #1e293b);
   border-radius: 6px; display: flex; align-items: center; justify-content: center;
   color: #fff; font-size: 10px; font-weight: 800; overflow: hidden;
+  height: 84px; max-height: 84px; max-width: 100%; padding: 4px 8px; text-align: center;
 }
 
 .tree {
@@ -417,27 +425,30 @@ button { cursor: pointer; border: none; background: none; }
       "name": "ألعاب بلي 3",
       "folder": "ps3",
       "hidden": true,
-      "imgWidth": 100,
-      "imgHeight": 195,
-      "imgFit": "cover"
+      "imgW": 512,
+      "imgH": 512,
+      "imgFit": "cover",
+      "imgAuto": false
     },
     {
       "id": "ps4",
       "name": "ألعاب بلي 4",
       "folder": "ps4",
       "hidden": false,
-      "imgWidth": 100,
-      "imgHeight": 190,
-      "imgFit": "cover"
+      "imgW": 512,
+      "imgH": 512,
+      "imgFit": "cover",
+      "imgAuto": false
     },
     {
       "id": "ps5",
       "name": "ألعاب بلي 5",
       "folder": "ps5",
       "hidden": true,
-      "imgWidth": 100,
-      "imgHeight": 195,
-      "imgFit": "cover"
+      "imgW": 512,
+      "imgH": 512,
+      "imgFit": "cover",
+      "imgAuto": false
     }
   ],
   "games": [
@@ -798,20 +809,20 @@ button { cursor: pointer; border: none; background: none; }
         <input id="search-box" type="text" class="search-field" placeholder="ابحث باسم اللعبة أو الكود (مثال: GTA، CUSA07410)...">
         <button id="search-clear" type="button" class="search-x hidden" data-action="clear-search">✕</button>
       </div>
-      <div id="layout-bar" class="seg-layout hidden">
+      <div id="layout-bar" class="seg-layout">
         <button type="button" class="seg-btn" data-action="set-layout" data-id="1-wide">1 بالعرض</button>
         <button type="button" class="seg-btn" data-action="set-layout" data-id="2-portrait">2 بالطول</button>
-        <button type="button" class="seg-btn active" data-action="set-layout" data-id="3-portrait">3 بالطول</button>
+        <button type="button" class="seg-btn" data-action="set-layout" data-id="3-portrait">3 بالطول</button>
       </div>
     </div>
     <div class="utility-bottom">
       <div id="genre-strip" class="genre-strip no-scroll"></div>
-      <span id="results-lbl" class="results-lbl">40 لعبة</span>
+      <span id="results-lbl" class="results-lbl">0 لعبة</span>
     </div>
   </section>
 
   <!-- شبكة الألعاب -->
-  <div id="games-grid" class="games-grid layout-3-portrait"></div>
+  <div id="games-grid" class="games-grid layout-2-portrait"></div>
 </main>
 
 <!-- 4. الشريط السفلي للطلب -->
@@ -821,7 +832,7 @@ button { cursor: pointer; border: none; background: none; }
       <div id="sel-count" class="dock-badge">0</div>
       <div>
         <div style="font-size:13px;font-weight:900">ألعاب مختارة</div>
-        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">0 دقيقة</div>
+        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700"></div>
       </div>
     </div>
     <div class="dock-right">
@@ -853,7 +864,7 @@ button { cursor: pointer; border: none; background: none; }
       <form id="order-form" style="display:flex;flex-direction:column;gap:10px">
         <div>
           <label class="label" for="cust-name">الاسم *</label>
-          <input id="cust-name" type="text" required="" class="input" placeholder="اكتب اسمك هنا">
+          <input id="cust-name" type="text" required class="input" placeholder="اكتب اسمك هنا">
         </div>
         <div class="grid-2">
           <button type="button" class="btn btn-sec btn-full" data-action="submit-order" data-id="copy">📋 نسخ القائمة</button>
@@ -883,9 +894,9 @@ button { cursor: pointer; border: none; background: none; }
       <button type="button" class="btn btn-sec btn-sm" data-action="close-modals">✕</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز السري للإدارة (الافتراضي: 1234)</p>
+      <p style="font-size:12px;color:var(--muted);text-align:center">أدخل رمز المرور للولوج الى الإعدادات</p>
       <form id="pin-form" style="display:flex;flex-direction:column;gap:10px">
-        <input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="1234" style="text-align:center;font-size:20px;letter-spacing:6px">
+        <input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="******" style="text-align:center;font-size:20px;letter-spacing:6px">
         <div id="pin-err" class="hidden" style="color:#f87171;font-size:12px;text-align:center;font-weight:800">الرمز السري غير صحيح</div>
         <button type="submit" class="btn btn-accent btn-full">دخول</button>
       </form>
@@ -905,19 +916,19 @@ button { cursor: pointer; border: none; background: none; }
     </div>
 
     <div class="admin-tabs">
-      <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="games">🎮 إدارة الألعاب</button>
+      <button type="button" class="btn btn-accent" data-action="admin-tab" data-id="games">🎮 إدارة الألعاب</button>
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="cats">📂 إدارة الفئات</button>
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="themes">🎨 المظاهر</button>
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="settings">⚙️ إعدادات المحل</button>
-      <button type="button" class="btn span-2 btn-accent" data-action="admin-tab" data-id="export">💾 حفظ ونشر</button>
+      <button type="button" class="btn btn-sec span-2" data-action="admin-tab" data-id="export">💾 حفظ ونشر</button>
     </div>
 
     <div id="admin-body" class="modal-body">
       <!-- 1. إدارة الألعاب (معزولة حسب الفئة) -->
-      <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
+      <div id="tab-games" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px">
         <div class="panel">
           <div style="font-size:12px;color:var(--muted);font-weight:800">اختر الفئة (الألعاب معزولة لكل فئة):</div>
-          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (40)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (0) • محجوبة</button></div>
+          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"></div>
         </div>
 
         <form id="game-form" class="panel">
@@ -925,7 +936,7 @@ button { cursor: pointer; border: none; background: none; }
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap">
               <label class="label" style="margin:0" for="g-code">كود اللعبة</label>
-              <div id="prefix-btns" style="display:flex;gap:4px"><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLES">BLES</button><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLUS">BLUS</button></div>
+              <div id="prefix-btns" style="display:flex;gap:4px"></div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="g-code" type="text" dir="ltr" class="input" style="flex:1;min-width:140px;text-align:left;font-family:monospace" placeholder="CUSA07410">
@@ -936,11 +947,11 @@ button { cursor: pointer; border: none; background: none; }
           <div class="grid-2">
             <div>
               <label class="label" for="g-title">اسم اللعبة *</label>
-              <input id="g-title" type="text" required="" class="input" placeholder="مثال: God of War">
+              <input id="g-title" type="text" required class="input" placeholder="مثال: God of War">
             </div>
             <div>
               <label class="label" for="g-genre">التصنيف *</label>
-              <select id="g-genre" class="select"><option value="أكشن ومغامرات">أكشن ومغامرات</option><option value="حرب وتصويب">حرب وتصويب</option><option value="سباقات">سباقات</option><option value="رياضة">رياضة</option><option value="عالم مفتوح">عالم مفتوح</option><option value="رعب">رعب</option><option value="قتال">قتال</option><option value="أطفال وعائلي">أطفال وعائلي</option></select>
+              <select id="g-genre" class="select"></select>
             </div>
           </div>
           <div>
@@ -954,6 +965,16 @@ button { cursor: pointer; border: none; background: none; }
               </label>
             </div>
           </div>
+          <div class="grid-2">
+            <div>
+              <label class="label" for="g-img-w">عرض الصورة (اختياري - px)</label>
+              <input id="g-img-w" type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" placeholder="حسب الفئة">
+            </div>
+            <div>
+              <label class="label" for="g-img-h">طول الصورة (اختياري - px)</label>
+              <input id="g-img-h" type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" placeholder="حسب الفئة">
+            </div>
+          </div>
           <div style="display:flex;gap:8px">
             <button id="g-submit-btn" type="submit" class="btn btn-accent btn-full">+ إضافة اللعبة</button>
             <button id="g-cancel-btn" type="button" class="btn btn-sec hidden" data-action="cancel-edit">إلغاء</button>
@@ -962,8 +983,8 @@ button { cursor: pointer; border: none; background: none; }
 
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب ألعاب بلي 3</strong>
-            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">0 لعبة</span>
+            <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب الفئة</strong>
+            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">0</span>
           </div>
           <input id="admin-game-search" type="text" class="input" placeholder="بحث داخل هذه الفئة فقط...">
           <div id="admin-games-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto"></div>
@@ -977,7 +998,7 @@ button { cursor: pointer; border: none; background: none; }
           <div class="grid-2">
             <div>
               <label class="label" for="c-name">اسم الفئة *</label>
-              <input id="c-name" type="text" required="" class="input" placeholder="مثال: ألعاب PC">
+              <input id="c-name" type="text" required class="input" placeholder="مثال: ألعاب PC">
             </div>
             <div>
               <label class="label" for="c-folder">اسم مجلد الصور (إنجليزي)</label>
@@ -996,7 +1017,7 @@ button { cursor: pointer; border: none; background: none; }
           <div class="grid-2">
             <div>
               <label class="label" for="t-name">اسم المظهر *</label>
-              <input id="t-name" type="text" required="" class="input" placeholder="مثال: بنفسجي ملكي">
+              <input id="t-name" type="text" required class="input" placeholder="مثال: بنفسجي ملكي">
             </div>
             <div>
               <label class="label" for="t-icon">أيقونة</label>
@@ -1009,12 +1030,12 @@ button { cursor: pointer; border: none; background: none; }
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">الرئيسي</span><input id="t-accent" type="color" value="#a855f7"></label>
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">النص</span><input id="t-text" type="color" value="#faf5ff"></label>
           </div>
-          <div id="t-live-preview" class="row-item" style="padding: 12px; background: rgb(32, 25, 51); color: rgb(250, 245, 255); border-color: rgb(168, 85, 247); box-shadow: rgb(20, 16, 32) 0px 0px 0px 2px inset;">
+          <div id="t-live-preview" class="row-item" style="padding:12px">
             <div>
               <div id="t-prev-title" style="font-size:13px;font-weight:900">🎨 معاينة المظهر</div>
               <div style="font-size:11px;opacity:0.75">معاينة فورية للألوان</div>
             </div>
-            <span id="t-prev-btn" class="btn btn-xs" style="background: rgb(168, 85, 247); color: rgb(255, 255, 255);">زر تجريبي</span>
+            <span id="t-prev-btn" class="btn btn-xs">زر تجريبي</span>
           </div>
           <button type="submit" class="btn btn-accent btn-full">+ حفظ المظهر</button>
         </form>
@@ -1025,7 +1046,7 @@ button { cursor: pointer; border: none; background: none; }
       <div id="tab-settings" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <form id="settings-form" class="panel">
           <strong>بيانات المحل وأسلوب العرض</strong>
-          <div><label class="label" for="s-name">اسم المحل</label><input id="s-name" type="text" required="" class="input"></div>
+          <div><label class="label" for="s-name">اسم المحل</label><input id="s-name" type="text" required class="input"></div>
           <div><label class="label" for="s-desc">وصف المحل</label><input id="s-desc" type="text" class="input"></div>
           <div><label class="label" for="s-wa">رقم الواتساب (مع رمز الدولة)</label><input id="s-wa" type="text" dir="ltr" class="input" style="text-align:left"></div>
           <div class="grid-2">
@@ -1055,19 +1076,10 @@ button { cursor: pointer; border: none; background: none; }
       </div>
 
       <!-- 5. حفظ ونشر -->
-      <div id="tab-export" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px">
+      <div id="tab-export" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <div class="panel">
           <strong>📁 هيكل مجلدات الصور</strong>
-          <pre id="folder-tree" class="tree">my-shop/
-├── index.html
-└── images/
-    ├── ps3/ (ألعاب بلي 3)
-    │   └── GAME0001.jpg
-    ├── ps4/ (ألعاب بلي 4)
-    │   └── CUSA10249.jpg
-    └── ps5/ (ألعاب بلي 5)
-        └── GAME0001.jpg
-</pre>
+          <pre id="folder-tree" class="tree"></pre>
         </div>
         <div class="panel">
           <button type="button" class="btn btn-accent btn-full" data-action="download-html">⬇️ تحميل ملف الموقع المحدّث (index.html)</button>
@@ -1083,9 +1095,9 @@ button { cursor: pointer; border: none; background: none; }
 (function () {
   "use strict";
 
-  const STORE_KEY = "gameshop_editorial_v8";
-  const THEME_KEY = "gameshop_editorial_v8_theme";
-  const LAYOUT_KEY = "gameshop_editorial_v8_layout";
+  const STORE_KEY = "gameshop_editorial_v9";
+  const THEME_KEY = "gameshop_editorial_v9_theme";
+  const LAYOUT_KEY = "gameshop_editorial_v9_layout";
   const GENRES = ["أكشن ومغامرات","حرب وتصويب","سباقات","رياضة","عالم مفتوح","رعب","قتال","أطفال وعائلي"];
   const LAYOUTS = ["1-wide", "2-portrait", "3-portrait"];
   const COVER_TONES = [
@@ -1156,9 +1168,10 @@ button { cursor: pointer; border: none; background: none; }
       name: String(c.name || "فئة"),
       folder: String(c.folder || "cat" + i).toLowerCase().replace(/[^a-z0-9_-]/g, "") || ("cat" + i),
       hidden: Boolean(c.hidden),
-      imgWidth: clamp(c.imgWidth, 30, 100, 100),
-      imgHeight: clamp(c.imgHeight, 100, 450, 195),
-      imgFit: c.imgFit === "contain" ? "contain" : "cover"
+      imgW: clamp(c.imgW, 50, 4000, 512),
+      imgH: clamp(c.imgH, 50, 4000, 512),
+      imgFit: ["cover", "contain", "fill"].includes(c.imgFit) ? c.imgFit : "cover",
+      imgAuto: Boolean(c.imgAuto)
     }));
 
     const cleanGames = games.filter((g) => g && g.title).map((g, i) => ({
@@ -1167,7 +1180,9 @@ button { cursor: pointer; border: none; background: none; }
       code: String(g.code || "").trim().toUpperCase(),
       categoryId: cleanCats.some((c) => c.id === g.categoryId) ? g.categoryId : cleanCats[0].id,
       genre: GENRES.includes(g.genre) ? g.genre : GENRES[0],
-      image: String(g.image || "").trim()
+      image: String(g.image || "").trim(),
+      imgW: Number(g.imgW) > 0 ? clamp(g.imgW, 50, 4000, 0) : 0,
+      imgH: Number(g.imgH) > 0 ? clamp(g.imgH, 50, 4000, 0) : 0
     }));
 
     return {
@@ -1352,15 +1367,27 @@ button { cursor: pointer; border: none; background: none; }
       const isSel = selected.has(g.id);
       const cat = getCat(g.categoryId);
       const src = resolveImg(g);
-      const wideStyle = activeLayout === "1-wide" && cat ? ('width:' + cat.imgWidth + '%;height:' + cat.imgHeight + 'px;') : '';
+      const hasCustomGameDim = g.imgW > 0 && g.imgH > 0;
+      const useAuto = Boolean(cat && cat.imgAuto && !hasCustomGameDim);
+      const w = hasCustomGameDim ? g.imgW : (cat ? cat.imgW : 512);
+      const h = hasCustomGameDim ? g.imgH : (cat ? cat.imgH : 512);
+      const fit = cat ? cat.imgFit : "cover";
+      let mediaStyle = "";
+      if (!useAuto) {
+        mediaStyle = activeLayout === "1-wide"
+          ? ("width:100%;max-width:" + w + "px;aspect-ratio:" + w + "/" + h + ";")
+          : ("width:100%;aspect-ratio:" + w + "/" + h + ";");
+      } else if (activeLayout === "1-wide") {
+        mediaStyle = "width:100%;";
+      }
       return '<article class="poster-card ' + (isSel ? "selected" : "") + '" data-action="toggle-game" data-id="' + esc(g.id) + '">' +
         '<div class="poster-stage">' +
-          '<div class="poster-media" style="' + wideStyle + 'background:' + COVER_TONES[idx % COVER_TONES.length] + '">' +
+          '<div class="poster-media' + (useAuto ? " auto-dim" : "") + '" style="' + mediaStyle + 'background:' + COVER_TONES[idx % COVER_TONES.length] + '">' +
             '<div class="poster-fallback">' +
               (g.code ? '<span class="poster-fb-code">' + esc(g.code) + '</span>' : '') +
               '<div class="poster-fb-title">' + esc(g.title) + '</div>' +
             '</div>' +
-            (src ? '<img src="' + esc(src) + '" alt="' + esc(g.title) + '" style="object-fit:' + (cat ? cat.imgFit : "cover") + '" data-fb-img="1">' : '') +
+            (src ? '<img src="' + esc(src) + '" alt="' + esc(g.title) + '" style="object-fit:' + fit + '" data-fb-img="1">' : '') +
             '<div class="poster-scrim"></div>' +
             '<div class="poster-top">' +
               '<span class="genre-tag">' + esc(g.genre) + '</span>' +
@@ -1544,7 +1571,12 @@ button { cursor: pointer; border: none; background: none; }
   function renderAdminCats() {
     if (!$("admin-cats-list")) return;
     $("admin-cats-list").innerHTML = state.categories.map((c, i) => {
-      const prevH = Math.max(44, Math.min(90, Math.round(c.imgHeight * 0.28)));
+      const prevStyle = c.imgAuto
+        ? "width:140px;height:76px;"
+        : ("aspect-ratio:" + c.imgW + "/" + c.imgH + ";");
+      const prevTxt = c.imgAuto
+        ? "تلقائي (أبعاد كل صورة)"
+        : (c.imgW + " × " + c.imgH + " px");
       return '<div class="panel">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
           '<div><strong>' + esc(c.name) + '</strong> <span class="status-chip ' + (c.hidden ? "chip-off" : "chip-on") + '">' + (c.hidden ? "محجوبة" : "ظاهرة") + '</span></div>' +
@@ -1557,20 +1589,28 @@ button { cursor: pointer; border: none; background: none; }
         '</div>' +
         '<div class="grid-2">' +
           '<div><label class="label">مجلد الصور (إنجليزي)</label><input type="text" dir="ltr" class="input" data-cat-field="folder" data-id="' + esc(c.id) + '" value="' + esc(c.folder) + '"></div>' +
-          '<div><label class="label">طريقة العرض (Object-Fit)</label><select class="select" data-cat-field="imgFit" data-id="' + esc(c.id) + '"><option value="cover"' + (c.imgFit === "cover" ? " selected" : "") + '>ملء الإطار (cover)</option><option value="contain"' + (c.imgFit === "contain" ? " selected" : "") + '>بدون قص (contain)</option></select></div>' +
+          '<div><label class="label">طريقة العرض (Object-Fit)</label><select class="select" data-cat-field="imgFit" data-id="' + esc(c.id) + '">' +
+            '<option value="cover"' + (c.imgFit === "cover" ? " selected" : "") + '>ملء الإطار (cover)</option>' +
+            '<option value="contain"' + (c.imgFit === "contain" ? " selected" : "") + '>بدون قص (contain)</option>' +
+            '<option value="fill"' + (c.imgFit === "fill" ? " selected" : "") + '>تمديد للمقاس (fill)</option>' +
+          '</select></div>' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div><label class="label">العرض (<span id="lbl-w-' + esc(c.id) + '">' + c.imgWidth + '</span>%)</label><input type="range" min="30" max="100" value="' + c.imgWidth + '" data-cat-field="imgWidth" data-id="' + esc(c.id) + '" style="width:100%"></div>' +
-          '<div><label class="label">الطول (<span id="lbl-h-' + esc(c.id) + '">' + c.imgHeight + '</span>px)</label><input type="range" min="100" max="450" value="' + c.imgHeight + '" data-cat-field="imgHeight" data-id="' + esc(c.id) + '" style="width:100%"></div>' +
+          '<div><label class="label">العرض (px)</label><input type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" data-cat-field="imgW" data-id="' + esc(c.id) + '" value="' + c.imgW + '"></div>' +
+          '<div><label class="label">الطول (px)</label><input type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" data-cat-field="imgH" data-id="' + esc(c.id) + '" value="' + c.imgH + '"></div>' +
         '</div>' +
+        '<label class="row-item" style="cursor:pointer">' +
+          '<span style="font-size:12px;font-weight:800">استخدام أبعاد كل صورة الأصلية تلقائياً</span>' +
+          '<input type="checkbox" data-cat-field="imgAuto" data-id="' + esc(c.id) + '"' + (c.imgAuto ? " checked" : "") + ' style="width:17px;height:17px;accent-color:var(--accent)">' +
+        '</label>' +
         '<div class="mini-preview-stage">' +
-          '<div id="prev-box-' + esc(c.id) + '" class="mini-preview-box" style="width:' + c.imgWidth + '%;height:' + prevH + 'px">' + c.imgWidth + '% × ' + c.imgHeight + 'px (' + c.imgFit + ')</div>' +
+          '<div id="prev-box-' + esc(c.id) + '" class="mini-preview-box" style="' + prevStyle + '">' + prevTxt + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
-          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':65:270:cover">طولي 2:3</button>' +
-          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':100:195:cover">عريض 16:9</button>' +
-          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':75:230:cover">مربع 1:1</button>' +
-          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':100:220:contain">بدون قص</button>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':512:512:cover">مربع 512×512</button>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':600:900:cover">بوستر 600×900</button>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':1920:1080:cover">عريض 1920×1080</button>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="cat-preset" data-id="' + esc(c.id) + ':512:512:contain">بدون قص 512×512</button>' +
         '</div>' +
       '</div>';
     }).join("");
@@ -1725,6 +1765,8 @@ button { cursor: pointer; border: none; background: none; }
       $("g-title").value = g.title;
       $("g-genre").value = g.genre;
       $("g-img").value = g.image;
+      if ($("g-img-w")) $("g-img-w").value = g.imgW > 0 ? g.imgW : "";
+      if ($("g-img-h")) $("g-img-h").value = g.imgH > 0 ? g.imgH : "";
       $("game-form-title").textContent = "تعديل: " + g.title;
       $("g-submit-btn").textContent = "💾 حفظ التعديلات";
       $("g-cancel-btn").classList.remove("hidden");
@@ -1755,7 +1797,7 @@ button { cursor: pointer; border: none; background: none; }
     } else if (act === "cat-preset") {
       const [cid, w, h, fit] = id.split(":");
       const c = getCat(cid);
-      c.imgWidth = Number(w); c.imgHeight = Number(h); c.imgFit = fit;
+      c.imgW = Number(w); c.imgH = Number(h); c.imgFit = fit; c.imgAuto = false;
       saveState(); renderAdminCats(); renderCatalog(); toast("تم تطبيق الأبعاد ✓");
     } else if (act === "def-theme") {
       state.settings.defaultThemeId = id; applyTheme(id); saveState(); renderAdminThemes(); toast("تم تعيين المظهر الافتراضي ✓");
@@ -1842,13 +1884,17 @@ button { cursor: pointer; border: none; background: none; }
       const code = $("g-code").value.trim().toUpperCase();
       const genre = $("g-genre").value;
       const image = $("g-img").value.trim() || imgPathFor(adminCatId, code);
+      const rawW = $("g-img-w") ? Number($("g-img-w").value) : 0;
+      const rawH = $("g-img-h") ? Number($("g-img-h").value) : 0;
+      const imgW = rawW > 0 ? clamp(rawW, 50, 4000, 0) : 0;
+      const imgH = rawH > 0 ? clamp(rawH, 50, 4000, 0) : 0;
 
       if (editGameId) {
         const g = state.games.find((x) => x.id === editGameId);
-        if (g) { g.title = title; g.code = code; g.genre = genre; g.image = image; }
+        if (g) { g.title = title; g.code = code; g.genre = genre; g.image = image; g.imgW = imgW; g.imgH = imgH; }
         toast("تم حفظ التعديلات ✓");
       } else {
-        state.games.unshift({ id: "g" + Date.now(), title, code, categoryId: adminCatId, genre, image });
+        state.games.unshift({ id: "g" + Date.now(), title, code, categoryId: adminCatId, genre, image, imgW, imgH });
         toast("تمت إضافة اللعبة ✓");
       }
       saveState(); cancelEdit(); renderCatTabs(); renderCatalog(); renderAdminGames(); renderTree();
@@ -1861,33 +1907,40 @@ button { cursor: pointer; border: none; background: none; }
       const name = $("c-name").value.trim();
       if (!name) return;
       const folder = $("c-folder").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") || ("cat" + (state.categories.length + 1));
-      state.categories.push({ id: "c" + Date.now(), name, folder, hidden: false, imgWidth: 100, imgHeight: 195, imgFit: "cover" });
+      state.categories.push({ id: "c" + Date.now(), name, folder, hidden: false, imgW: 512, imgH: 512, imgFit: "cover", imgAuto: false });
       $("cat-form").reset();
       saveState(); renderCatTabs(); renderAdminCats(); renderAdminGames(); renderTree(); toast("تمت إضافة الفئة ✓");
     });
   }
 
   if ($("admin-cats-list")) {
-    $("admin-cats-list").addEventListener("input", (e) => {
+    const onCatFieldChange = (e) => {
       const f = e.target.dataset.catField;
       if (!f) return;
       const cid = e.target.dataset.id;
       const c = getCat(cid);
-      if (f === "imgWidth") c.imgWidth = clamp(e.target.value, 30, 100, 100);
-      else if (f === "imgHeight") c.imgHeight = clamp(e.target.value, 100, 450, 195);
-      else if (f === "imgFit") c.imgFit = e.target.value === "contain" ? "contain" : "cover";
+      if (f === "imgW") c.imgW = clamp(e.target.value, 50, 4000, 512);
+      else if (f === "imgH") c.imgH = clamp(e.target.value, 50, 4000, 512);
+      else if (f === "imgFit") c.imgFit = ["cover", "contain", "fill"].includes(e.target.value) ? e.target.value : "cover";
+      else if (f === "imgAuto") c.imgAuto = Boolean(e.target.checked);
       else if (f === "folder") c.folder = e.target.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") || c.folder;
 
-      const lw = $("lbl-w-" + cid), lh = $("lbl-h-" + cid), pb = $("prev-box-" + cid);
-      if (lw) lw.textContent = c.imgWidth;
-      if (lh) lh.textContent = c.imgHeight;
+      const pb = $("prev-box-" + cid);
       if (pb) {
-        pb.style.width = c.imgWidth + "%";
-        pb.style.height = Math.max(44, Math.min(90, Math.round(c.imgHeight * 0.28))) + "px";
-        pb.textContent = c.imgWidth + "% × " + c.imgHeight + "px (" + c.imgFit + ")";
+        if (c.imgAuto) {
+          pb.style.aspectRatio = "auto";
+          pb.style.width = "140px";
+          pb.textContent = "تلقائي (أبعاد كل صورة)";
+        } else {
+          pb.style.width = "";
+          pb.style.aspectRatio = c.imgW + " / " + c.imgH;
+          pb.textContent = c.imgW + " × " + c.imgH + " px";
+        }
       }
       saveState(); renderCatalog(); renderTree();
-    });
+    };
+    $("admin-cats-list").addEventListener("input", onCatFieldChange);
+    $("admin-cats-list").addEventListener("change", onCatFieldChange);
   }
 
   if ($("theme-form")) {
@@ -1939,5 +1992,5 @@ button { cursor: pointer; border: none; background: none; }
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
