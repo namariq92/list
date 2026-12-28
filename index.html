@@ -347,6 +347,11 @@ button { cursor: pointer; border: none; background: none; }
   background: rgba(6, 10, 22, 0.8); color: #f8fafc;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
+.cat-tag {
+  padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 900;
+  background: var(--accent); color: var(--accent-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
 .check-badge {
   width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
   background: var(--accent); color: var(--accent-text);
@@ -381,6 +386,7 @@ button { cursor: pointer; border: none; background: none; }
 .games-grid.layout-3-portrait .poster-media { padding: 5px; }
 .games-grid.layout-3-portrait .poster-media.auto-dim .poster-top { top: 5px; left: 5px; right: 5px; }
 .games-grid.layout-3-portrait .genre-tag { display: none; }
+.games-grid.layout-3-portrait .cat-tag { font-size: 9px; padding: 1px 5px; }
 .games-grid.layout-3-portrait .check-badge { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
 .games-grid.layout-3-portrait .poster-foot { padding: 6px 7px; }
 .games-grid.layout-3-portrait .poster-title { font-size: 11px; }
@@ -674,7 +680,7 @@ button { cursor: pointer; border: none; background: none; }
 
 <script id="embedded-app-data" type="application/json">
 {
-  "dataVersion": 1798451631589,
+  "dataVersion": 1798453295529,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -1116,7 +1122,7 @@ button { cursor: pointer; border: none; background: none; }
     },
     {
       "id": "g1798354537529",
-      "title": "RESIDENT EVIL5",
+      "title": "Resident Evil 5",
       "code": "CUSA04284",
       "categoryId": "ps4",
       "genre": "رعب",
@@ -1131,7 +1137,7 @@ button { cursor: pointer; border: none; background: none; }
     },
     {
       "id": "g1798354476394",
-      "title": "resident evil 4 clasic",
+      "title": "Resident Evil 4 Classic",
       "code": "CUSA04885",
       "categoryId": "ps4",
       "genre": "رعب",
@@ -4124,7 +4130,7 @@ button { cursor: pointer; border: none; background: none; }
     },
     {
       "id": "g1798268804136",
-      "title": "Call Of Duty Vangard",
+      "title": "Call of Duty: Vanguard",
       "code": "CUSA24041",
       "categoryId": "ps4",
       "genre": "حرب وتصويب",
@@ -4287,10 +4293,10 @@ button { cursor: pointer; border: none; background: none; }
 <div id="order-dock" class="order-dock">
   <div class="dock-inner">
     <div class="dock-left">
-      <div id="sel-count" class="dock-badge">0</div>
+      <div id="sel-count" class="dock-badge">7</div>
       <div>
         <div style="font-size:13px;font-weight:900">ألعاب مختارة</div>
-        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">0 دقيقة</div>
+        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">حوالي ساعتين و 30 دقيقة</div>
       </div>
     </div>
     <div class="dock-right">
@@ -4311,13 +4317,13 @@ button { cursor: pointer; border: none; background: none; }
       <div class="row-item" style="background:var(--accent-soft);border-color:var(--accent)">
         <div>
           <div style="font-size:11px;color:var(--muted);font-weight:700">الوقت التقديري لاكتمال التنصيب</div>
-          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)"></div>
+          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)">حوالي ساعتين و 30 دقيقة</div>
         </div>
         <span style="font-size:22px">⏱️</span>
       </div>
       <div class="panel" style="max-height:160px;overflow-y:auto">
         <div style="font-size:11px;color:var(--muted);font-weight:700">الألعاب المختارة (الأسماء فقط):</div>
-        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px"></div>
+        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px"><div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ألعاب بلي 5 (1):</div><div style="padding-right:8px">1. Grand Theft Auto VI</div><div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ألعاب بلي 4 (6):</div><div style="padding-right:8px">1. Assetto Corsa Competizione</div><div style="padding-right:8px">2. Assetto Corsa Ultimate Edition</div><div style="padding-right:8px">3. Assassin's Creed® Unity</div><div style="padding-right:8px">4. Assassin's Creed® Syndicate</div><div style="padding-right:8px">5. Assassin's Creed® Rogue Remastered</div><div style="padding-right:8px">6. Call of Duty: Vanguard</div></div>
       </div>
       <form id="order-form" style="display:flex;flex-direction:column;gap:10px">
         <div>
@@ -4385,7 +4391,7 @@ button { cursor: pointer; border: none; background: none; }
 
     <div class="admin-shell">
       <nav class="admin-tabs no-scroll" aria-label="أقسام الإدارة">
-        <button type="button" class="admin-nav-btn" data-action="admin-tab" data-id="games">
+        <button type="button" class="admin-nav-btn active" data-action="admin-tab" data-id="games">
           <span class="admin-nav-left">🎮 <span>الألعاب</span></span>
           <span id="nav-cnt-games" class="admin-nav-cnt">253</span>
         </button>
@@ -4400,14 +4406,14 @@ button { cursor: pointer; border: none; background: none; }
         <button type="button" class="admin-nav-btn" data-action="admin-tab" data-id="settings">
           <span class="admin-nav-left">⚙️ <span>إعدادات المحل</span></span>
         </button>
-        <button type="button" class="admin-nav-btn active" data-action="admin-tab" data-id="export">
+        <button type="button" class="admin-nav-btn" data-action="admin-tab" data-id="export">
           <span class="admin-nav-left">🚀 <span>حفظ ونشر</span></span>
         </button>
       </nav>
 
       <div id="admin-body" class="admin-main">
         <!-- 1. إدارة الألعاب (معزولة حسب الفئة) -->
-        <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
+        <div id="tab-games" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px">
           <div class="panel" style="padding:10px 12px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <span style="font-size:12px;color:var(--muted);font-weight:800">اختر فئة الكونسول لإدارة ألعابها:</span>
@@ -4459,7 +4465,8 @@ button { cursor: pointer; border: none; background: none; }
 
             <div>
               <label class="label" for="g-img">صورة الغلاف</label>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <img id="g-img-preview" class="thumb hidden" alt="معاينة الغلاف" style="width:42px;height:42px">
                 <input id="g-img" type="text" dir="ltr" class="input" style="flex:1;min-width:170px;text-align:left" placeholder="images/ps4/CUSA07410.jpg">
                 <button type="button" class="btn btn-sec btn-sm" data-action="auto-img-path" title="توليد مسار المجلد التلقائي">📁 تلقائي</button>
                 <label id="g-gh-upload-lbl" class="btn btn-accent btn-sm" style="cursor:pointer" title="رفع الصورة مباشرة إلى مجلد GitHub">
@@ -4645,7 +4652,7 @@ button { cursor: pointer; border: none; background: none; }
         </div>
 
         <!-- 5. حفظ ونشر -->
-        <div id="tab-export" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px">
+        <div id="tab-export" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
           <div class="panel" style="border-color:var(--accent-soft)">
             <div class="section-bar">
               <div>
@@ -4731,6 +4738,7 @@ button { cursor: pointer; border: none; background: none; }
   const LAYOUT_KEY = "gameshop_editorial_v10_layout";
   const SORT_KEY = "gameshop_editorial_v10_sort";
   const GH_CFG_KEY = "gameshop_editorial_v10_gh_cfg";
+  const SEL_KEY = "gameshop_editorial_v10_sel";
   const DEFAULT_GENRES = ["أكشن ومغامرات","حرب وتصويب","عالم مفتوح","آر بي جي وسولز","رعب","رياضة","سباقات","قتال","ألغاز ومنصات","محاكاة واستراتيجية","أطفال وعائلي"];
   const LAYOUTS = ["1-wide", "2-portrait", "3-portrait"];
   const SORTS = ["newest", "alpha-asc", "alpha-desc"];
@@ -5087,6 +5095,37 @@ button { cursor: pointer; border: none; background: none; }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  function loadSelection() {
+    try {
+      const raw = localStorage.getItem(SEL_KEY);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return new Set();
+      const validIds = new Set(state.games.map((g) => g.id));
+      return new Set(arr.filter((id) => validIds.has(id)));
+    } catch (e) { return new Set(); }
+  }
+  function saveSelection() {
+    try { localStorage.setItem(SEL_KEY, JSON.stringify(Array.from(selected))); } catch (e) {}
+  }
+
+  function updateGameImgPreview() {
+    const img = $("g-img-preview");
+    if (!img) return;
+    const val = $("g-img") ? $("g-img").value.trim() : "";
+    const targetCatId = ($("g-cat") && $("g-cat").value) ? $("g-cat").value : adminCatId;
+    const code = $("g-code") ? $("g-code").value.trim() : "";
+    const src = val || imgPathFor(targetCatId, code);
+    if (!src) {
+      img.classList.add("hidden");
+      img.removeAttribute("src");
+      return;
+    }
+    img.onload = () => img.classList.remove("hidden");
+    img.onerror = () => img.classList.add("hidden");
+    img.src = src;
+  }
+
   function toast(msg, isErr) {
     const wrap = $("toasts");
     if (!wrap) return;
@@ -5275,7 +5314,10 @@ button { cursor: pointer; border: none; background: none; }
             (src ? '<img src="' + esc(src) + '" alt="' + esc(g.title) + '" loading="lazy" decoding="async" style="object-fit:' + fit + '" data-fb-img="1">' : '') +
             '<div class="poster-scrim"></div>' +
             '<div class="poster-top">' +
-              '<span class="genre-tag">' + esc(g.genres[0]) + (g.genres.length > 1 ? ' +' + (g.genres.length - 1) : '') + '</span>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">' +
+                '<span class="genre-tag">' + esc(g.genres[0]) + (g.genres.length > 1 ? ' +' + (g.genres.length - 1) : '') + '</span>' +
+                (q && cat ? '<span class="cat-tag">' + esc(cat.name) + '</span>' : '') +
+              '</div>' +
               (isSel ? '<span class="check-badge">✓</span>' : '') +
             '</div>' +
           '</div>' +
@@ -5299,11 +5341,34 @@ button { cursor: pointer; border: none; background: none; }
     if ($("back-to-top")) $("back-to-top").classList.toggle("dock-up", n > 0);
   }
 
+  function groupSelectedByCategory(list) {
+    const groups = [];
+    const byCat = new Map();
+    list.forEach((g) => {
+      const cat = getCat(g.categoryId);
+      const key = cat ? cat.id : "other";
+      const name = cat ? cat.name : "ألعاب";
+      if (!byCat.has(key)) {
+        const entry = { name, games: [] };
+        byCat.set(key, entry);
+        groups.push(entry);
+      }
+      byCat.get(key).games.push(g);
+    });
+    return groups;
+  }
+
   function openOrderModal() {
     const list = state.games.filter((g) => selected.has(g.id));
     if (!list.length) return;
     if ($("order-eta")) $("order-eta").textContent = formatEta(list.length);
-    if ($("order-list")) $("order-list").innerHTML = list.map((g, i) => '<div>' + (i + 1) + '. ' + esc(g.title) + '</div>').join("");
+    const groups = groupSelectedByCategory(list);
+    if ($("order-list")) {
+      $("order-list").innerHTML = groups.map((grp) =>
+        '<div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ' + esc(grp.name) + ' (' + grp.games.length + '):</div>' +
+        grp.games.map((g, i) => '<div style="padding-right:8px">' + (i + 1) + '. ' + esc(g.title) + '</div>').join("")
+      ).join("");
+    }
     if ($("order-modal")) $("order-modal").classList.add("open");
   }
 
@@ -5314,10 +5379,15 @@ button { cursor: pointer; border: none; background: none; }
     const list = state.games.filter((g) => selected.has(g.id));
     if (!list.length) return;
 
-    // نص الطلب: الاسم + أسماء الألعاب فقط (بدون أكواد أو أحجام) + الوقت التقديري
+    // نص الطلب: الاسم + أسماء الألعاب مجمّعة حسب الجهاز (بدون أكواد أو أحجام) + الوقت التقديري
+    const groups = groupSelectedByCategory(list);
     let msg = "الاسم: " + name + "\n\n";
-    list.forEach((g, i) => { msg += (i + 1) + ". " + g.title + "\n"; });
-    msg += "\nالوقت التقديري لاكتمال التنصيب: " + formatEta(list.length);
+    groups.forEach((grp) => {
+      msg += "🎮 " + grp.name + ":\n";
+      grp.games.forEach((g, i) => { msg += (i + 1) + ". " + g.title + "\n"; });
+      msg += "\n";
+    });
+    msg += "الوقت التقديري لاكتمال التنصيب: " + formatEta(list.length);
 
     if ($("order-modal")) $("order-modal").classList.remove("open");
 
@@ -5374,6 +5444,7 @@ button { cursor: pointer; border: none; background: none; }
       const merged = Array.from(new Set([CODE_DB[clean].g].concat(guessGenres(CODE_DB[clean].t))));
       const added = applyAutoGenres(merged);
       genreTouched = false;
+      updateGameImgPreview();
       if (st) st.textContent = "✓ تم التعرف فوراً: " + CODE_DB[clean].t + " (" + merged.join(" • ") + ")" + (added.length ? " — أُضيف تصنيف جديد: " + added.join("، ") : "");
       checkDuplicateLive();
       if (!isAuto) toast("تم التعرف على اللعبة وربط التصنيفات ✓");
@@ -5603,6 +5674,7 @@ button { cursor: pointer; border: none; background: none; }
     renderFormGenres();
     if ($("code-status")) $("code-status").textContent = "";
     if ($("img-upload-status")) $("img-upload-status").textContent = "";
+    updateGameImgPreview();
     if ($("dup-warning")) { $("dup-warning").innerHTML = ""; $("dup-warning").classList.add("hidden"); }
     if ($("game-form-title")) $("game-form-title").textContent = "إضافة لعبة جديدة";
     if ($("g-submit-btn")) $("g-submit-btn").textContent = "+ إضافة اللعبة";
@@ -5874,6 +5946,7 @@ button { cursor: pointer; border: none; background: none; }
       }
 
       if ($("g-img")) $("g-img").value = relPath;
+      updateGameImgPreview();
       if (st) st.textContent = "✅ تم رفع الصورة بنجاح إلى: " + relPath;
       toast("تم رفع الصورة إلى GitHub بنجاح ☁️✓");
     } catch (err) {
@@ -5955,6 +6028,12 @@ button { cursor: pointer; border: none; background: none; }
     if (dock) dock.classList.remove("visible");
     const backTop = clone.querySelector("#back-to-top");
     if (backTop) backTop.classList.remove("visible", "dock-up");
+    clone.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== "tab-games"));
+    clone.querySelectorAll('[data-action="admin-tab"]').forEach((b) => b.classList.toggle("active", b.dataset.id === "games"));
+    const expForm = clone.querySelector("#game-form");
+    if (expForm) expForm.classList.remove("hidden");
+    const expPrev = clone.querySelector("#g-img-preview");
+    if (expPrev) { expPrev.classList.add("hidden"); expPrev.removeAttribute("src"); }
     ["gh-token","gh-owner","gh-repo","gh-branch","gh-path"].forEach((id) => {
       const inp = clone.querySelector("#" + id);
       if (inp) { inp.value = ""; inp.removeAttribute("value"); }
@@ -5987,6 +6066,11 @@ button { cursor: pointer; border: none; background: none; }
 
   // تفويض الأحداث المركزي
   document.addEventListener("click", (e) => {
+    // إغلاق أي نافذة عند الضغط على الخلفية الداكنة خارج الصندوق
+    if (e.target && e.target.classList && e.target.classList.contains("modal") && e.target.classList.contains("open")) {
+      e.target.classList.remove("open");
+      return;
+    }
     const el = e.target.closest("[data-action]");
     if (!el) return;
     const act = el.dataset.action;
@@ -6046,9 +6130,9 @@ button { cursor: pointer; border: none; background: none; }
       renderCatalog();
     } else if (act === "toggle-game") {
       if (selected.has(id)) selected.delete(id); else selected.add(id);
-      updateDock(); renderCatalog();
+      saveSelection(); updateDock(); renderCatalog();
     } else if (act === "clear-sel") {
-      selected.clear(); updateDock(); renderCatalog();
+      selected.clear(); saveSelection(); updateDock(); renderCatalog();
     } else if (act === "open-order") {
       openOrderModal();
     } else if (act === "submit-order") {
@@ -6099,7 +6183,7 @@ button { cursor: pointer; border: none; background: none; }
       const targetCatId = ($("g-cat") && $("g-cat").value) ? $("g-cat").value : adminCatId;
       const p = imgPathFor(targetCatId, $("g-code").value);
       if (!p) { toast("اكتب كود اللعبة أولاً", true); return; }
-      $("g-img").value = p; toast("تم توليد مسار المجلد ✓");
+      $("g-img").value = p; updateGameImgPreview(); toast("تم توليد مسار المجلد ✓");
     } else if (act === "edit-game") {
       const g = state.games.find((x) => x.id === id);
       if (!g) return;
@@ -6112,6 +6196,7 @@ button { cursor: pointer; border: none; background: none; }
       renderFormGenres();
       if ($("g-cat")) $("g-cat").value = g.categoryId;
       $("g-img").value = g.image;
+      updateGameImgPreview();
       if ($("g-img-w")) $("g-img-w").value = g.imgW > 0 ? g.imgW : "";
       if ($("g-img-h")) $("g-img-h").value = g.imgH > 0 ? g.imgH : "";
       $("game-form-title").textContent = "تعديل: " + g.title;
@@ -6136,7 +6221,7 @@ button { cursor: pointer; border: none; background: none; }
     } else if (act === "del-game") {
       if (!requireConfirmClick(el, "تأكيد؟")) return;
       state.games = state.games.filter((g) => g.id !== id);
-      selected.delete(id); saveState(); updateDock(); renderCatTabs(); renderCatalog(); renderAdminGames(); toast("تم حذف اللعبة");
+      selected.delete(id); saveSelection(); saveState(); updateDock(); renderCatTabs(); renderCatalog(); renderAdminGames(); toast("تم حذف اللعبة");
     } else if (act === "move-cat") {
       const [idxS, dirS] = id.split(":");
       const idx = Number(idxS), next = idx + Number(dirS);
@@ -6194,8 +6279,15 @@ button { cursor: pointer; border: none; background: none; }
       toast("تم مسح المفتاح من الجهاز");
     } else if (act === "reset-storage") {
       if (!requireConfirmClick(el, "اضغط مرة أخرى للتأكيد!")) return;
-      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(SEED_VER_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(SORT_KEY); } catch (er) {}
+      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(SEED_VER_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(SORT_KEY); localStorage.removeItem(SEL_KEY); } catch (er) {}
       location.reload();
+    }
+  });
+
+  // إغلاق النوافذ بزر Esc على الحاسوب
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
     }
   });
 
@@ -6218,6 +6310,7 @@ button { cursor: pointer; border: none; background: none; }
       if (code.length >= 4 && $("g-img") && (!$("g-img").value.trim() || $("g-img").value.trim().startsWith("images/"))) {
         $("g-img").value = imgPathFor(targetCatId, code);
       }
+      updateGameImgPreview();
       if (codeLookupTimer) clearTimeout(codeLookupTimer);
       if (/^(CUSA|PPSA|BLES|BLUS|BCES|BCUS)\d{5}$/.test(code)) {
         if (CODE_DB[code]) {
@@ -6254,9 +6347,11 @@ button { cursor: pointer; border: none; background: none; }
       if (newCat && curImg.startsWith("images/")) {
         $("g-img").value = curImg.replace(/^images\/[^/]+\//, "images/" + newCat.folder + "/");
       }
+      updateGameImgPreview();
       checkDuplicateLive();
     });
   }
+  if ($("g-img")) $("g-img").addEventListener("input", updateGameImgPreview);
   if ($("admin-games-list")) {
     $("admin-games-list").addEventListener("change", (e) => {
       const gid = e.target.dataset.moveGame;
@@ -6305,6 +6400,7 @@ button { cursor: pointer; border: none; background: none; }
           cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
           cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
           $("g-img").value = cv.toDataURL("image/jpeg", 0.78);
+          updateGameImgPreview();
           toast("تم تجهيز الصورة ✓");
         };
         img.src = ev.target.result;
@@ -6476,6 +6572,7 @@ button { cursor: pointer; border: none; background: none; }
   // التشغيل الأولي الآمن
   document.addEventListener("DOMContentLoaded", () => {
     state = loadState();
+    selected = loadSelection();
     let savedTheme = null, savedLayout = null, savedSort = null;
     try {
       savedTheme = localStorage.getItem(THEME_KEY);
