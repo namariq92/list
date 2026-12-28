@@ -399,7 +399,7 @@ button { cursor: pointer; border: none; background: none; }
 
 <script id="embedded-app-data" type="application/json">
 {
-  "dataVersion": 1798355254426,
+  "dataVersion": 1798444074443,
   "settings": {
     "shopName": "مكتب ميثم سوني",
     "shopDesc": "كتالوج ألعاب بلايستيشن — اختر ألعابك وأرسل القائمة فوراً",
@@ -458,7 +458,7 @@ button { cursor: pointer; border: none; background: none; }
       "id": "ps5",
       "name": "ألعاب بلي 5",
       "folder": "ps5",
-      "hidden": true,
+      "hidden": false,
       "imgW": 512,
       "imgH": 512,
       "imgFit": "cover",
@@ -466,6 +466,66 @@ button { cursor: pointer; border: none; background: none; }
     }
   ],
   "games": [
+    {
+      "id": "g1798444063427",
+      "title": "RESIDENT EVIL requiem",
+      "code": "PPSA30803",
+      "categoryId": "ps5",
+      "genre": "رعب",
+      "image": "images/ps5/PPSA30803.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798444029723",
+      "title": "Rayman Legends Retold",
+      "code": "PPSA34056",
+      "categoryId": "ps5",
+      "genre": "أطفال وعائلي",
+      "image": "images/ps5/PPSA34056.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798444006812",
+      "title": "Phantom Blade Zero",
+      "code": "PPSA34579",
+      "categoryId": "ps5",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps5/PPSA34579.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798443983860",
+      "title": "Grand Theft Auto VI",
+      "code": "PPSA01547",
+      "categoryId": "ps5",
+      "genre": "عالم مفتوح",
+      "image": "images/ps5/PPSA01547.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798443959189",
+      "title": "Call of Duty Modern Warfare 4",
+      "code": "PPSA01649",
+      "categoryId": "ps5",
+      "genre": "حرب وتصويب",
+      "image": "images/ps5/PPSA01649.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
+    {
+      "id": "g1798443908277",
+      "title": "Assassin's Creed® Mirage",
+      "code": "PPSA07230",
+      "categoryId": "ps5",
+      "genre": "أكشن ومغامرات",
+      "image": "images/ps5/PPSA07230.jpg",
+      "imgW": 0,
+      "imgH": 0
+    },
     {
       "id": "g1798355218066",
       "title": "WRC 10 FIA World Rally Championship",
@@ -3097,7 +3157,7 @@ button { cursor: pointer; border: none; background: none; }
       <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <div class="panel">
           <div style="font-size:12px;color:var(--muted);font-weight:800">اختر الفئة (الألعاب معزولة لكل فئة):</div>
-          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (247)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (0) • محجوبة</button></div>
+          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (247)</button><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (6)</button></div>
         </div>
 
         <form id="game-form" class="panel">
@@ -3105,7 +3165,7 @@ button { cursor: pointer; border: none; background: none; }
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap">
               <label class="label" style="margin:0" for="g-code">كود اللعبة</label>
-              <div id="prefix-btns" style="display:flex;gap:4px"><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="CUSA">CUSA</button></div>
+              <div id="prefix-btns" style="display:flex;gap:4px"><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="PPSA">PPSA</button></div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="g-code" type="text" dir="ltr" class="input" style="flex:1;min-width:140px;text-align:left;font-family:monospace" placeholder="CUSA07410">
@@ -3153,8 +3213,8 @@ button { cursor: pointer; border: none; background: none; }
 
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب ألعاب بلي 4</strong>
-            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">247 لعبة</span>
+            <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب ألعاب بلي 5</strong>
+            <span id="admin-games-count" style="font-size:12px;color:var(--muted)">6 لعبة</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <input id="admin-game-search" type="text" class="input" style="flex:1;min-width:150px" placeholder="بحث داخل هذه الفئة فقط...">
@@ -3276,7 +3336,7 @@ button { cursor: pointer; border: none; background: none; }
     ├── ps4/ (ألعاب بلي 4)
     │   └── CUSA27790.jpg
     └── ps5/ (ألعاب بلي 5)
-        └── GAME0001.jpg
+        └── PPSA30803.jpg
 </pre>
         </div>
         <div class="panel">
