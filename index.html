@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" style="--bg: #05070f; --surface: #0b1124; --surface-2: rgba(255,255,255,0.048); --surface-glass: rgba(11,17,36,0.84); --accent: #00f0ff; --accent-text: #041018; --accent-soft: rgba(0,240,255,0.16); --accent-glow: rgba(0,240,255,0.44); --neon-2: #d946ef; --neon-2-soft: rgba(217,70,239,0.14); --grid-line: rgba(0,240,255,0.045); --text: #f0f9ff; --muted: #94a3b8; --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.22);"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<html lang="ar" dir="rtl" style="--bg: #05070f; --surface: #0b1124; --surface-2: rgba(255,255,255,0.048); --surface-glass: rgba(11,17,36,0.84); --accent: #00f0ff; --accent-text: #041018; --accent-soft: rgba(0,240,255,0.16); --accent-glow: rgba(0,240,255,0.44); --neon-2: #d946ef; --neon-2-soft: rgba(217,70,239,0.14); --grid-line: rgba(0,240,255,0.045); --text: #f0f9ff; --muted: #94a3b8; --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.22);"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -532,6 +532,28 @@ button { cursor: pointer; border: none; background: none; }
   box-shadow: 0 0 10px var(--accent-soft);
 }
 
+.btn-danger.confirming {
+  background: var(--danger); color: #ffffff; border-color: var(--danger);
+  box-shadow: 0 0 14px rgba(255, 59, 92, 0.55);
+}
+
+.back-top-btn {
+  position: fixed; left: 16px; bottom: 20px; z-index: 44;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface-glass); color: var(--accent);
+  border: 1.5px solid var(--accent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 16px var(--accent-soft);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900;
+  opacity: 0; pointer-events: none; transform: translateY(14px);
+  transition: opacity 0.2s ease, transform 0.2s ease, bottom 0.22s ease, box-shadow 0.16s ease;
+}
+.back-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-top-btn.dock-up { bottom: 84px; }
+.back-top-btn:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 22px var(--accent-glow); }
+.back-top-btn:active { transform: scale(0.93); }
+
 .toast-wrap {
   position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 95;
   display: flex; flex-direction: column; gap: 6px; width: 90%; max-width: 350px; pointer-events: none;
@@ -545,12 +567,12 @@ button { cursor: pointer; border: none; background: none; }
 .hide-xs { display: none; }
 @media (min-width: 640px) { .hide-xs { display: inline; } }
 </style>
-<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="f4ad2acc-29b6-4ade-9265-17999488e8dd" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="f4ad2acc-29b6-4ade-9265-17999488e8dd" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script><style>undefined</style></head>
-<body __processed_219e1870-8e1d-4126-b44b-527b571e9b4b__="true" bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWllZ29tY29uIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJlbmFibGVkIiwiRkFDRUJPT0siOiJlbmFibGVkIiwiVFdJVFRFUiI6ImVuYWJsZWQiLCJSRURESVQiOiJlbmFibGVkIiwiUElOVEVSRVNUIjoiZW5hYmxlZCIsIklOU1RBR1JBTSI6ImVuYWJsZWQiLCJUSUtUT0siOiJlbmFibGVkIiwiTElOS0VESU4iOiJlbmFibGVkIiwiQ09ORklHIjoiZGlzYWJsZWQifSwidmVyc2lvbiI6IjIuMy4wIiwic2NvcmUiOjIwMzAwMH1d">
+</head>
+<body>
 
 <script id="embedded-app-data" type="application/json">
 {
-  "dataVersion": 1798450402051,
+  "dataVersion": 1798451003536,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -591,6 +613,33 @@ button { cursor: pointer; border: none; background: none; }
       "surface": "#0b1124",
       "accent": "#00f0ff",
       "text": "#f0f9ff"
+    },
+    {
+      "id": "neonpink",
+      "name": "نيون سينث (وردي)",
+      "icon": "🌸",
+      "bg": "#090412",
+      "surface": "#150a26",
+      "accent": "#ff2a85",
+      "text": "#fdf2f8"
+    },
+    {
+      "id": "neongreen",
+      "name": "نيون ماتريكس (أخضر)",
+      "icon": "🔋",
+      "bg": "#030b07",
+      "surface": "#091a12",
+      "accent": "#00ff88",
+      "text": "#ecfdf5"
+    },
+    {
+      "id": "psclassic",
+      "name": "بلايستيشن كلاسيك",
+      "icon": "🎮",
+      "bg": "#060d20",
+      "surface": "#0e1a3a",
+      "accent": "#0070d1",
+      "text": "#f0f7ff"
     },
     {
       "id": "warm",
@@ -882,13 +931,12 @@ button { cursor: pointer; border: none; background: none; }
     },
     {
       "id": "g1798354734407",
-      "title": "niper Elite V2 Remastered",
+      "title": "Sniper Elite V2 Remastered",
       "code": "CUSA12351",
       "categoryId": "ps4",
       "genre": "حرب وتصويب",
       "genres": [
-        "حرب وتصويب",
-        "أكشن ومغامرات"
+        "حرب وتصويب"
       ],
       "image": "images/ps4/CUSA12351.jpg",
       "imgW": 0,
@@ -3919,7 +3967,7 @@ button { cursor: pointer; border: none; background: none; }
     },
     {
       "id": "g1798268968815",
-      "title": "rysis® Remastered",
+      "title": "Crysis® Remastered",
       "code": "CUSA18659",
       "categoryId": "ps4",
       "genre": "حرب وتصويب",
@@ -4072,19 +4120,19 @@ button { cursor: pointer; border: none; background: none; }
 }
 </script>
 
-<div id="toasts" class="toast-wrap" bis_skin_checked="1"></div>
+<div id="toasts" class="toast-wrap"></div>
 
 <!-- 1. شريط التنقل العلوي -->
 <header class="topbar">
-  <div class="topbar-inner" bis_skin_checked="1">
-    <div class="brand-wrap" bis_skin_checked="1">
-      <div class="brand-monogram" bis_skin_checked="1">PS</div>
-      <div class="brand-text" bis_skin_checked="1">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="brand-monogram">PS</div>
+      <div class="brand-text">
         <h1 id="hdr-name" class="brand-title truncate">مكتب ميثم سوني</h1>
         <p id="hdr-desc" class="brand-sub truncate">كتالوج ألعاب بلايستيشن — اختر ألعابك وأرسل القائمة فوراً</p>
       </div>
     </div>
-    <div class="top-actions" bis_skin_checked="1">
+    <div class="top-actions">
       <button type="button" class="sq-btn" data-action="open-themes" title="تغيير المظهر">🎨 <span class="hide-xs">المظهر</span></button>
       <button type="button" class="sq-btn" data-action="open-admin" title="لوحة الإدارة">🔒 <span class="hide-xs">الإدارة</span></button>
     </div>
@@ -4093,14 +4141,14 @@ button { cursor: pointer; border: none; background: none; }
 
 <!-- 2. شريط تبديل أجهزة الكونسول -->
 <nav class="console-nav">
-  <div id="cat-tabs" class="console-tabs no-scroll" bis_skin_checked="1" data-mouse-scroll-bound="1"></div>
+  <div id="cat-tabs" class="console-tabs no-scroll" data-mouse-scroll-bound="1"></div>
 </nav>
 
 <!-- 3. شريط الأدوات المدمج + شبكة الألعاب -->
 <main class="container">
   <section class="utility-bar">
-    <div class="utility-top" bis_skin_checked="1">
-      <div class="search-box-wrap" bis_skin_checked="1">
+    <div class="utility-top">
+      <div class="search-box-wrap">
         <span class="search-ic">🔍</span>
         <input id="search-box" type="text" class="search-field" placeholder="ابحث باسم اللعبة أو الكود (مثال: GTA، CUSA07410)...">
         <button id="search-clear" type="button" class="search-x hidden" data-action="clear-search">✕</button>
@@ -4110,16 +4158,16 @@ button { cursor: pointer; border: none; background: none; }
         <option value="alpha-asc">🔤 أبجدي (A - Z)</option>
         <option value="alpha-desc">🔤 أبجدي (Z - A)</option>
       </select>
-      <div id="layout-bar" class="seg-layout" bis_skin_checked="1">
+      <div id="layout-bar" class="seg-layout">
         <button type="button" class="seg-btn" data-action="set-layout" data-id="1-wide">1 بالعرض</button>
         <button type="button" class="seg-btn" data-action="set-layout" data-id="2-portrait">2 بالطول</button>
         <button type="button" class="seg-btn active" data-action="set-layout" data-id="3-portrait">3 بالطول</button>
       </div>
     </div>
-    <div class="utility-bottom" bis_skin_checked="1">
-      <div class="genre-strip-wrap" bis_skin_checked="1">
+    <div class="utility-bottom">
+      <div class="genre-strip-wrap">
         <button type="button" class="strip-arrow" data-action="scroll-genres" data-id="right" title="تمرير لليمين">›</button>
-        <div id="genre-strip" class="genre-strip no-scroll" bis_skin_checked="1" data-mouse-scroll-bound="1"></div>
+        <div id="genre-strip" class="genre-strip no-scroll" data-mouse-scroll-bound="1"></div>
         <button type="button" class="strip-arrow" data-action="scroll-genres" data-id="left" title="تمرير لليسار">‹</button>
       </div>
       <span id="results-lbl" class="results-lbl">247 لعبة</span>
@@ -4127,20 +4175,23 @@ button { cursor: pointer; border: none; background: none; }
   </section>
 
   <!-- شبكة الألعاب -->
-  <div id="games-grid" class="games-grid layout-3-portrait" bis_skin_checked="1"></div>
+  <div id="games-grid" class="games-grid layout-3-portrait"></div>
 </main>
 
+<!-- زر العودة للأعلى -->
+<button id="back-to-top" type="button" class="back-top-btn" data-action="back-top" title="العودة إلى الأعلى" aria-label="العودة إلى الأعلى">↑</button>
+
 <!-- 4. الشريط السفلي للطلب -->
-<div id="order-dock" class="order-dock" bis_skin_checked="1">
-  <div class="dock-inner" bis_skin_checked="1">
-    <div class="dock-left" bis_skin_checked="1">
-      <div id="sel-count" class="dock-badge" bis_skin_checked="1">0</div>
-      <div bis_skin_checked="1">
-        <div style="font-size:13px;font-weight:900" bis_skin_checked="1">ألعاب مختارة</div>
-        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700" bis_skin_checked="1">0 دقيقة</div>
+<div id="order-dock" class="order-dock">
+  <div class="dock-inner">
+    <div class="dock-left">
+      <div id="sel-count" class="dock-badge">0</div>
+      <div>
+        <div style="font-size:13px;font-weight:900">ألعاب مختارة</div>
+        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">0 دقيقة</div>
       </div>
     </div>
-    <div class="dock-right" bis_skin_checked="1">
+    <div class="dock-right">
       <button type="button" class="btn btn-danger btn-sm" data-action="clear-sel">مسح</button>
       <button type="button" class="btn btn-accent btn-sm" data-action="open-order">مراجعة وإرسال الطلب</button>
     </div>
@@ -4148,30 +4199,30 @@ button { cursor: pointer; border: none; background: none; }
 </div>
 
 <!-- نافذة تأكيد الطلب -->
-<div id="order-modal" class="modal" bis_skin_checked="1">
-  <div class="modal-box" bis_skin_checked="1">
-    <div class="modal-head" bis_skin_checked="1">
+<div id="order-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
       <strong>مراجعة وإرسال الطلب</strong>
       <button type="button" class="btn btn-sec btn-sm" data-action="close-modals">✕</button>
     </div>
-    <div class="modal-body" bis_skin_checked="1">
-      <div class="row-item" style="background:var(--accent-soft);border-color:var(--accent)" bis_skin_checked="1">
-        <div bis_skin_checked="1">
-          <div style="font-size:11px;color:var(--muted);font-weight:700" bis_skin_checked="1">الوقت التقديري لاكتمال التنصيب</div>
-          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)" bis_skin_checked="1"></div>
+    <div class="modal-body">
+      <div class="row-item" style="background:var(--accent-soft);border-color:var(--accent)">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700">الوقت التقديري لاكتمال التنصيب</div>
+          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)"></div>
         </div>
         <span style="font-size:22px">⏱️</span>
       </div>
-      <div class="panel" style="max-height:160px;overflow-y:auto" bis_skin_checked="1">
-        <div style="font-size:11px;color:var(--muted);font-weight:700" bis_skin_checked="1">الألعاب المختارة (الأسماء فقط):</div>
-        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px" bis_skin_checked="1"></div>
+      <div class="panel" style="max-height:160px;overflow-y:auto">
+        <div style="font-size:11px;color:var(--muted);font-weight:700">الألعاب المختارة (الأسماء فقط):</div>
+        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px"></div>
       </div>
       <form id="order-form" style="display:flex;flex-direction:column;gap:10px">
-        <div bis_skin_checked="1">
+        <div>
           <label class="label" for="cust-name">الاسم *</label>
           <input id="cust-name" type="text" required="" class="input" placeholder="اكتب اسمك هنا">
         </div>
-        <div class="grid-2" bis_skin_checked="1">
+        <div class="grid-2">
           <button type="button" class="btn btn-sec btn-full" data-action="submit-order" data-id="copy">📋 نسخ القائمة</button>
           <button type="submit" class="btn btn-wa btn-full">إرسال عبر واتساب</button>
         </div>
@@ -4181,28 +4232,28 @@ button { cursor: pointer; border: none; background: none; }
 </div>
 
 <!-- نافذة المظاهر للزبون -->
-<div id="theme-modal" class="modal" bis_skin_checked="1">
-  <div class="modal-box" bis_skin_checked="1">
-    <div class="modal-head" bis_skin_checked="1">
+<div id="theme-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
       <strong>🎨 اختر مظهر المتجر</strong>
       <button type="button" class="btn btn-sec btn-sm" data-action="close-modals">✕</button>
     </div>
-    <div id="theme-list" class="modal-body" bis_skin_checked="1"><button type="button" class="row-item" style="width:100%" data-action="pick-theme" data-id="neoncyan"><div style="display:flex;align-items:center;gap:8px" bis_skin_checked="1"><span class="swatch-pair"><span class="swatch" style="background:#05070f"></span><span class="swatch" style="background:#00f0ff"></span></span><strong>⚡ نيون سايبر (سماوي)</strong></div><span style="color:var(--accent);font-weight:900">✓</span></button><button type="button" class="row-item" style="width:100%" data-action="pick-theme" data-id="neonpink"><div style="display:flex;align-items:center;gap:8px" bis_skin_checked="1"><span class="swatch-pair"><span class="swatch" style="background:#090412"></span><span class="swatch" style="background:#ff2a85"></span></span><strong>🌸 نيون سينث (وردي)</strong></div><span style="color:var(--accent);font-weight:900"></span></button><button type="button" class="row-item" style="width:100%" data-action="pick-theme" data-id="neongreen"><div style="display:flex;align-items:center;gap:8px" bis_skin_checked="1"><span class="swatch-pair"><span class="swatch" style="background:#030b07"></span><span class="swatch" style="background:#00ff88"></span></span><strong>🔋 نيون ماتريكس (أخضر)</strong></div><span style="color:var(--accent);font-weight:900"></span></button><button type="button" class="row-item" style="width:100%" data-action="pick-theme" data-id="psclassic"><div style="display:flex;align-items:center;gap:8px" bis_skin_checked="1"><span class="swatch-pair"><span class="swatch" style="background:#060d20"></span><span class="swatch" style="background:#0070d1"></span></span><strong>🎮 بلايستيشن كلاسيك</strong></div><span style="color:var(--accent);font-weight:900"></span></button><button type="button" class="row-item" style="width:100%" data-action="pick-theme" data-id="warm"><div style="display:flex;align-items:center;gap:8px" bis_skin_checked="1"><span class="swatch-pair"><span class="swatch" style="background:#f6efe6"></span><span class="swatch" style="background:#b45309"></span></span><strong>☀️ الوضع الدافئ</strong></div><span style="color:var(--accent);font-weight:900"></span></button></div>
+    <div id="theme-list" class="modal-body"></div>
   </div>
 </div>
 
 <!-- نافذة قفل الإدارة -->
-<div id="pin-modal" class="modal" bis_skin_checked="1">
-  <div class="modal-box" style="max-width:360px" bis_skin_checked="1">
-    <div class="modal-head" bis_skin_checked="1">
+<div id="pin-modal" class="modal">
+  <div class="modal-box" style="max-width:360px">
+    <div class="modal-head">
       <strong>🔒 قفل لوحة الإدارة</strong>
       <button type="button" class="btn btn-sec btn-sm" data-action="close-modals">✕</button>
     </div>
-    <div class="modal-body" bis_skin_checked="1">
+    <div class="modal-body">
       <p style="font-size:12px;color:var(--muted);text-align:center">أدخل رمز المرور للولوج الى الإعدادات</p>
       <form id="pin-form" style="display:flex;flex-direction:column;gap:10px">
         <input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="******" style="text-align:center;font-size:20px;letter-spacing:6px">
-        <div id="pin-err" class="hidden" style="color:#ff6b84;font-size:12px;text-align:center;font-weight:800" bis_skin_checked="1">الرمز السري غير صحيح</div>
+        <div id="pin-err" class="hidden" style="color:#ff6b84;font-size:12px;text-align:center;font-weight:800">الرمز السري غير صحيح</div>
         <button type="submit" class="btn btn-accent btn-full">دخول</button>
       </form>
     </div>
@@ -4210,17 +4261,17 @@ button { cursor: pointer; border: none; background: none; }
 </div>
 
 <!-- لوحة صاحب المحل -->
-<div id="admin-modal" class="modal" bis_skin_checked="1">
-  <div class="modal-box lg" bis_skin_checked="1">
-    <div class="modal-head" bis_skin_checked="1">
+<div id="admin-modal" class="modal">
+  <div class="modal-box lg">
+    <div class="modal-head">
       <strong>⚙️ لوحة صاحب المحل</strong>
-      <div style="display:flex;gap:6px" bis_skin_checked="1">
+      <div style="display:flex;gap:6px">
         <button type="button" class="btn btn-warn btn-sm" data-action="lock-admin">🔒 قفل اللوحة</button>
         <button type="button" class="btn btn-sec btn-sm" data-action="close-modals">✕</button>
       </div>
     </div>
 
-    <div class="admin-tabs" bis_skin_checked="1">
+    <div class="admin-tabs">
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="games">🎮 إدارة الألعاب</button>
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="cats">📂 إدارة الفئات</button>
       <button type="button" class="btn btn-sec" data-action="admin-tab" data-id="themes">🎨 المظاهر</button>
@@ -4228,85 +4279,90 @@ button { cursor: pointer; border: none; background: none; }
       <button type="button" class="btn span-2 btn-accent" data-action="admin-tab" data-id="export">💾 حفظ ونشر</button>
     </div>
 
-    <div id="admin-body" class="modal-body" bis_skin_checked="1">
+    <div id="admin-body" class="modal-body">
       <!-- 1. إدارة الألعاب (معزولة حسب الفئة) -->
-      <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px" bis_skin_checked="1">
-        <div class="panel" bis_skin_checked="1">
-          <div style="font-size:12px;color:var(--muted);font-weight:800" bis_skin_checked="1">اختر الفئة (الألعاب معزولة لكل فئة):</div>
-          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px" bis_skin_checked="1"><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (247)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (6)</button></div>
+      <div id="tab-games" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
+        <div class="panel">
+          <div style="font-size:12px;color:var(--muted);font-weight:800">اختر الفئة (الألعاب معزولة لكل فئة):</div>
+          <div id="admin-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-sm btn-accent" data-action="admin-cat" data-id="ps3">ألعاب بلي 3 (0) • محجوبة</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps4">ألعاب بلي 4 (247)</button><button type="button" class="btn btn-sm btn-sec" data-action="admin-cat" data-id="ps5">ألعاب بلي 5 (6)</button></div>
         </div>
 
         <form id="game-form" class="panel">
           <strong id="game-form-title">إضافة لعبة جديدة</strong>
-          <div bis_skin_checked="1">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap" bis_skin_checked="1">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap">
               <label class="label" style="margin:0" for="g-code">كود اللعبة</label>
-              <div id="prefix-btns" style="display:flex;gap:4px" bis_skin_checked="1"><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLES">BLES</button><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLUS">BLUS</button></div>
+              <div id="prefix-btns" style="display:flex;gap:4px"><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLES">BLES</button><button type="button" class="btn btn-sec btn-xs" data-action="prefix" data-id="BLUS">BLUS</button></div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap" bis_skin_checked="1">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="g-code" type="text" dir="ltr" class="input" style="flex:1;min-width:140px;text-align:left;font-family:monospace" placeholder="CUSA07410">
               <button type="button" class="btn btn-sec btn-sm" data-action="lookup-code">🔍 جلب الاسم والتصنيف</button>
             </div>
-            <div id="code-status" style="font-size:11px;color:var(--muted);margin-top:4px" bis_skin_checked="1"></div>
+            <div id="code-status" style="font-size:11px;color:var(--muted);margin-top:4px"></div>
           </div>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="g-title">اسم اللعبة *</label>
               <input id="g-title" type="text" required="" class="input" placeholder="مثال: God of War">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="g-cat">الفئة (يمكنك تغييرها لنقل اللعبة دون حذفها) *</label>
               <select id="g-cat" class="select"><option value="ps3">ألعاب بلي 3</option><option value="ps4">ألعاب بلي 4</option><option value="ps5">ألعاب بلي 5</option></select>
             </div>
           </div>
-          <div bis_skin_checked="1">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap" bis_skin_checked="1">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap">
               <label class="label" style="margin:0">التصنيفات (يمكن ربط أكثر من تصنيف تلقائياً أو يدوياً) *</label>
               <button type="button" class="btn btn-sec btn-xs" data-action="auto-genres">✨ كشف وربط التصنيفات تلقائياً</button>
             </div>
-            <div id="g-genres-picker" class="genre-picker-wrap" bis_skin_checked="1"><button type="button" class="genre-pick-chip active" data-action="toggle-form-genre" data-id="أكشن ومغامرات">✓ أكشن ومغامرات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="حرب وتصويب">+ حرب وتصويب</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="عالم مفتوح">+ عالم مفتوح</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="آر بي جي وسولز">+ آر بي جي وسولز</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="رعب">+ رعب</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="رياضة">+ رياضة</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="سباقات">+ سباقات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="قتال">+ قتال</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="ألغاز ومنصات">+ ألغاز ومنصات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="محاكاة واستراتيجية">+ محاكاة واستراتيجية</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="أطفال وعائلي">+ أطفال وعائلي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="بقاء ونجاة">+ بقاء ونجاة</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="تسلل وتخفي">+ تسلل وتخفي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="أنمي">+ أنمي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="تعاوني">+ تعاوني</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="قصة وخيارات">+ قصة وخيارات</button></div>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap" bis_skin_checked="1">
+            <div id="g-genres-picker" class="genre-picker-wrap"><button type="button" class="genre-pick-chip active" data-action="toggle-form-genre" data-id="أكشن ومغامرات">✓ أكشن ومغامرات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="حرب وتصويب">+ حرب وتصويب</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="عالم مفتوح">+ عالم مفتوح</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="آر بي جي وسولز">+ آر بي جي وسولز</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="رعب">+ رعب</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="رياضة">+ رياضة</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="سباقات">+ سباقات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="قتال">+ قتال</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="ألغاز ومنصات">+ ألغاز ومنصات</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="محاكاة واستراتيجية">+ محاكاة واستراتيجية</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="أطفال وعائلي">+ أطفال وعائلي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="بقاء ونجاة">+ بقاء ونجاة</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="تسلل وتخفي">+ تسلل وتخفي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="أنمي">+ أنمي</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="تعاوني">+ تعاوني</button><button type="button" class="genre-pick-chip " data-action="toggle-form-genre" data-id="قصة وخيارات">+ قصة وخيارات</button></div>
+            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
               <input id="g-new-genre" type="text" class="input" style="flex:1;min-width:160px" placeholder="أضف تصنيفاً جديداً غير موجود (أو عدة تصنيفات بفاصلة)...">
               <button type="button" class="btn btn-sec btn-sm" data-action="add-custom-genre">+ إضافة تصنيف</button>
             </div>
           </div>
-          <div bis_skin_checked="1">
+          <div>
             <label class="label" for="g-img">مسار أو رابط الصورة</label>
             <input id="g-img" type="text" dir="ltr" class="input" style="text-align:left" placeholder="images/ps4/CUSA07410.jpg">
-            <div class="grid-2" style="margin-top:6px" bis_skin_checked="1">
+            <div class="grid-2" style="margin-top:6px">
               <button type="button" class="btn btn-sec btn-sm" data-action="auto-img-path">📁 مسار المجلد التلقائي</button>
               <label class="btn btn-sec btn-sm" style="cursor:pointer">
-                🖼️ رفع صورة من الجهاز
+                🖼️ حفظ محلي بالملف
                 <input id="g-file" type="file" accept="image/*" class="hidden">
               </label>
             </div>
+            <label id="g-gh-upload-lbl" class="btn btn-accent btn-sm btn-full" style="cursor:pointer;margin-top:6px">
+              ☁️ رفع الصورة مباشرة إلى مجلد GitHub
+              <input id="g-gh-file" type="file" accept="image/*" class="hidden">
+            </label>
+            <div id="img-upload-status" style="font-size:11px;color:var(--muted);margin-top:4px;font-weight:700"></div>
           </div>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="g-img-w">عرض الصورة (اختياري - px)</label>
               <input id="g-img-w" type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" placeholder="حسب الفئة">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="g-img-h">طول الصورة (اختياري - px)</label>
               <input id="g-img-h" type="number" min="50" max="4000" dir="ltr" class="input" style="text-align:left" placeholder="حسب الفئة">
             </div>
           </div>
-          <div id="dup-warning" class="row-item hidden" style="background:rgba(255,59,92,0.12);border-color:rgba(255,59,92,0.45);color:#fca5a5;font-size:12px;font-weight:800" bis_skin_checked="1"></div>
-          <div style="display:flex;gap:8px" bis_skin_checked="1">
+          <div id="dup-warning" class="row-item hidden" style="background:rgba(255,59,92,0.12);border-color:rgba(255,59,92,0.45);color:#fca5a5;font-size:12px;font-weight:800"></div>
+          <div style="display:flex;gap:8px">
             <button id="g-submit-btn" type="submit" class="btn btn-accent btn-full">+ إضافة اللعبة</button>
             <button id="g-cancel-btn" type="button" class="btn btn-sec hidden" data-action="cancel-edit">إلغاء</button>
           </div>
         </form>
 
-        <div class="panel" bis_skin_checked="1">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap" bis_skin_checked="1">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
             <strong id="admin-games-heading" style="font-size:13px;color:var(--accent)">ألعاب ألعاب بلي 3</strong>
-            <div style="display:flex;align-items:center;gap:6px" bis_skin_checked="1">
+            <div style="display:flex;align-items:center;gap:6px">
               <button type="button" class="btn btn-sec btn-xs" data-action="reclassify-all">✨ إعادة تصنيف الكل (متعدد)</button>
               <span id="admin-games-count" style="font-size:12px;color:var(--muted)">0 لعبة</span>
             </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap" bis_skin_checked="1">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
             <input id="admin-game-search" type="text" class="input" style="flex:1;min-width:150px" placeholder="بحث داخل هذه الفئة فقط...">
             <select id="admin-game-sort" class="select" style="width:auto;min-width:140px">
               <option value="newest">🕒 الأحدث إضافة</option>
@@ -4314,73 +4370,73 @@ button { cursor: pointer; border: none; background: none; }
               <option value="alpha-desc">🔤 أبجدي (Z - A)</option>
             </select>
           </div>
-          <div id="admin-games-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto" bis_skin_checked="1"></div>
+          <div id="admin-games-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto"></div>
         </div>
       </div>
 
       <!-- 2. إدارة الفئات -->
-      <div id="tab-cats" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px" bis_skin_checked="1">
+      <div id="tab-cats" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <form id="cat-form" class="panel">
           <strong id="cat-form-title">إضافة فئة جديدة</strong>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="c-name">اسم الفئة *</label>
               <input id="c-name" type="text" required="" class="input" placeholder="مثال: ألعاب PC">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="c-folder">اسم مجلد الصور (إنجليزي)</label>
               <input id="c-folder" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="pc">
             </div>
           </div>
-          <div style="display:flex;gap:8px" bis_skin_checked="1">
+          <div style="display:flex;gap:8px">
             <button id="c-submit-btn" type="submit" class="btn btn-accent btn-full">+ إضافة الفئة</button>
             <button id="c-cancel-btn" type="button" class="btn btn-sec hidden" data-action="cancel-edit-cat">إلغاء</button>
           </div>
         </form>
-        <div id="admin-cats-list" style="display:flex;flex-direction:column;gap:10px" bis_skin_checked="1"></div>
+        <div id="admin-cats-list" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
 
       <!-- 3. المظاهر -->
-      <div id="tab-themes" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px" bis_skin_checked="1">
+      <div id="tab-themes" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <form id="theme-form" class="panel">
           <strong>إضافة مظهر مخصص</strong>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="t-name">اسم المظهر *</label>
               <input id="t-name" type="text" required="" class="input" placeholder="مثال: بنفسجي ملكي">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="t-icon">أيقونة</label>
               <input id="t-icon" type="text" value="🎨" maxlength="4" class="input" style="text-align:center">
             </div>
           </div>
-          <div class="grid-4" bis_skin_checked="1">
+          <div class="grid-4">
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">الخلفية</span><input id="t-bg" type="color" value="#141020"></label>
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">السطح</span><input id="t-surface" type="color" value="#201933"></label>
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">الرئيسي</span><input id="t-accent" type="color" value="#a855f7"></label>
             <label class="row-item" style="flex-direction:column;align-items:flex-start"><span style="font-size:11px">النص</span><input id="t-text" type="color" value="#faf5ff"></label>
           </div>
-          <div id="t-live-preview" class="row-item" style="padding: 12px; background: rgb(32, 25, 51); color: rgb(250, 245, 255); border-color: rgb(168, 85, 247); box-shadow: rgb(20, 16, 32) 0px 0px 0px 2px inset;" bis_skin_checked="1">
-            <div bis_skin_checked="1">
-              <div id="t-prev-title" style="font-size:13px;font-weight:900" bis_skin_checked="1">🎨 معاينة المظهر</div>
-              <div style="font-size:11px;opacity:0.75" bis_skin_checked="1">معاينة فورية للألوان</div>
+          <div id="t-live-preview" class="row-item" style="padding: 12px; background: rgb(32, 25, 51); color: rgb(250, 245, 255); border-color: rgb(168, 85, 247); box-shadow: rgb(20, 16, 32) 0px 0px 0px 2px inset;">
+            <div>
+              <div id="t-prev-title" style="font-size:13px;font-weight:900">🎨 معاينة المظهر</div>
+              <div style="font-size:11px;opacity:0.75">معاينة فورية للألوان</div>
             </div>
             <span id="t-prev-btn" class="btn btn-xs" style="background: rgb(168, 85, 247); color: rgb(255, 255, 255);">زر تجريبي</span>
           </div>
           <button type="submit" class="btn btn-accent btn-full">+ حفظ المظهر</button>
         </form>
-        <div id="admin-themes-list" style="display:flex;flex-direction:column;gap:8px" bis_skin_checked="1"></div>
+        <div id="admin-themes-list" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
 
       <!-- 4. إعدادات المحل -->
-      <div id="tab-settings" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px" bis_skin_checked="1">
+      <div id="tab-settings" class="admin-tab-panel hidden" style="display:flex;flex-direction:column;gap:12px">
         <form id="settings-form" class="panel">
           <strong>بيانات المحل وأسلوب العرض</strong>
-          <div bis_skin_checked="1"><label class="label" for="s-name">اسم المحل</label><input id="s-name" type="text" required="" class="input"></div>
-          <div bis_skin_checked="1"><label class="label" for="s-desc">وصف المحل</label><input id="s-desc" type="text" class="input"></div>
-          <div bis_skin_checked="1"><label class="label" for="s-wa">رقم الواتساب (مع رمز الدولة)</label><input id="s-wa" type="text" dir="ltr" class="input" style="text-align:left"></div>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div><label class="label" for="s-name">اسم المحل</label><input id="s-name" type="text" required="" class="input"></div>
+          <div><label class="label" for="s-desc">وصف المحل</label><input id="s-desc" type="text" class="input"></div>
+          <div><label class="label" for="s-wa">رقم الواتساب (مع رمز الدولة)</label><input id="s-wa" type="text" dir="ltr" class="input" style="text-align:left"></div>
+          <div class="grid-2">
+            <div>
               <label class="label" for="s-layout">أسلوب العرض الافتراضي</label>
               <select id="s-layout" class="select">
                 <option value="2-portrait">2 بالطول (افتراضي)</option>
@@ -4388,7 +4444,7 @@ button { cursor: pointer; border: none; background: none; }
                 <option value="3-portrait">3 بالطول</option>
               </select>
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="s-pin">الرمز السري للإدارة</label>
               <input id="s-pin" type="text" inputmode="numeric" dir="ltr" class="input" style="text-align:left;font-family:monospace">
             </div>
@@ -4397,7 +4453,7 @@ button { cursor: pointer; border: none; background: none; }
             <span style="font-size:13px;font-weight:800">السماح للزبون بتغيير أسلوب العرض</span>
             <input id="s-allow-layout" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
           </label>
-          <div bis_skin_checked="1">
+          <div>
             <label class="label" for="s-sort">ترتيب الألعاب الافتراضي</label>
             <select id="s-sort" class="select">
               <option value="newest">🕒 الأحدث إضافة (افتراضي)</option>
@@ -4409,61 +4465,61 @@ button { cursor: pointer; border: none; background: none; }
             <span style="font-size:13px;font-weight:800">السماح للزبون بتغيير ترتيب الألعاب</span>
             <input id="s-allow-sort" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
           </label>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1"><label class="label" for="s-mins">مدة تنصيب اللعبة الواحدة (دقائق)</label><input id="s-mins" type="number" min="1" max="180" class="input"></div>
-            <div bis_skin_checked="1"><label class="label" for="s-prep">وقت التجهيز الإضافي (دقائق)</label><input id="s-prep" type="number" min="0" max="120" class="input"></div>
+          <div class="grid-2">
+            <div><label class="label" for="s-mins">مدة تنصيب اللعبة الواحدة (دقائق)</label><input id="s-mins" type="number" min="1" max="180" class="input"></div>
+            <div><label class="label" for="s-prep">وقت التجهيز الإضافي (دقائق)</label><input id="s-prep" type="number" min="0" max="120" class="input"></div>
           </div>
           <button type="submit" class="btn btn-accent btn-full">حفظ الإعدادات ✓</button>
         </form>
       </div>
 
       <!-- 5. حفظ ونشر -->
-      <div id="tab-export" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px" bis_skin_checked="1">
-        <div class="panel" style="border-color:var(--accent-soft)" bis_skin_checked="1">
+      <div id="tab-export" class="admin-tab-panel" style="display:flex;flex-direction:column;gap:12px">
+        <div class="panel" style="border-color:var(--accent-soft)">
           <strong>🚀 النشر والتحديث المباشر إلى GitHub (بدون رفع يدوي)</strong>
           <p style="font-size:11.5px;color:var(--muted)">
             يُحفظ مفتاح الصلاحية (Token) في متصفح جهازك فقط ولا يُكتب أبداً داخل ملف <code dir="ltr">index.html</code> المنشور للزبائن.
           </p>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="gh-owner">اسم المستخدم في GitHub *</label>
               <input id="gh-owner" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="namariq92">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="gh-repo">اسم المستودع (Repository) *</label>
               <input id="gh-repo" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="list">
             </div>
           </div>
-          <div class="grid-2" bis_skin_checked="1">
-            <div bis_skin_checked="1">
+          <div class="grid-2">
+            <div>
               <label class="label" for="gh-branch">الفرع (Branch)</label>
               <input id="gh-branch" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="main">
             </div>
-            <div bis_skin_checked="1">
+            <div>
               <label class="label" for="gh-path">مسار الملف</label>
               <input id="gh-path" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="index.html">
             </div>
           </div>
-          <div bis_skin_checked="1">
+          <div>
             <label class="label" for="gh-token">مفتاح الصلاحية (GitHub Token) *</label>
             <input id="gh-token" type="password" dir="ltr" autocomplete="off" class="input" style="text-align:left;font-family:monospace" placeholder="github_pat_... أو ghp_...">
           </div>
-          <div id="gh-status" style="font-size:11.5px;color:var(--muted);font-weight:700" bis_skin_checked="1"></div>
+          <div id="gh-status" style="font-size:11.5px;color:var(--muted);font-weight:700"></div>
           <button id="gh-push-btn" type="button" class="btn btn-accent btn-full" data-action="push-github" disabled="">⏳ جارٍ النشر إلى GitHub...</button>
-          <div class="grid-2" bis_skin_checked="1">
+          <div class="grid-2">
             <button type="button" class="btn btn-sec btn-sm btn-full" data-action="save-github">💾 حفظ الإعدادات على هذا الجهاز</button>
             <button type="button" class="btn btn-danger btn-sm btn-full" data-action="clear-github">🗑️ مسح المفتاح من الجهاز</button>
           </div>
-          <details style="font-size:11.5px;color:var(--muted);padding-top:4px" open="">
+          <details style="font-size:11.5px;color:var(--muted);padding-top:4px">
             <summary style="cursor:pointer;font-weight:800;color:var(--accent)">كيف أستخرج GitHub Token خلال دقيقة؟</summary>
-            <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;line-height:1.6" bis_skin_checked="1">
-              <div bis_skin_checked="1">1. افتح GitHub ← <strong>Settings</strong> ← <strong>Developer settings</strong> ← <strong>Personal access tokens</strong> ← <strong>Fine-grained tokens</strong>.</div>
-              <div bis_skin_checked="1">2. اضغط <strong>Generate new token</strong> واختر المستودع الخاص بك فقط (مثلاً <code dir="ltr">list</code>).</div>
-              <div bis_skin_checked="1">3. من <strong>Repository permissions</strong> غيّر صلاحية <strong>Contents</strong> إلى <strong>Read and write</strong> ثم اضغط <strong>Generate token</strong> وانسخه هنا.</div>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;line-height:1.6">
+              <div>1. افتح GitHub ← <strong>Settings</strong> ← <strong>Developer settings</strong> ← <strong>Personal access tokens</strong> ← <strong>Fine-grained tokens</strong>.</div>
+              <div>2. اضغط <strong>Generate new token</strong> واختر المستودع الخاص بك فقط (مثلاً <code dir="ltr">list</code>).</div>
+              <div>3. من <strong>Repository permissions</strong> غيّر صلاحية <strong>Contents</strong> إلى <strong>Read and write</strong> ثم اضغط <strong>Generate token</strong> وانسخه هنا.</div>
             </div>
           </details>
         </div>
-        <div class="panel" bis_skin_checked="1">
+        <div class="panel">
           <strong>📁 هيكل مجلدات الصور</strong>
           <pre id="folder-tree" class="tree">my-shop/
 ├── index.html
@@ -4476,7 +4532,7 @@ button { cursor: pointer; border: none; background: none; }
         └── PPSA30803.jpg
 </pre>
         </div>
-        <div class="panel" bis_skin_checked="1">
+        <div class="panel">
           <button type="button" class="btn btn-sec btn-full" data-action="download-html">⬇️ تحميل ملف الموقع المحدّث (index.html)</button>
           <button type="button" class="btn btn-sec btn-full" data-action="copy-html">📋 نسخ كود الملف كاملاً</button>
           <button type="button" class="btn btn-danger btn-full" data-action="reset-storage">🔄 إعادة ضبط بيانات المتصفح</button>
@@ -5061,6 +5117,7 @@ button { cursor: pointer; border: none; background: none; }
     if ($("sel-count")) $("sel-count").textContent = n;
     if ($("sel-eta")) $("sel-eta").textContent = formatEta(n);
     if ($("order-dock")) $("order-dock").classList.toggle("visible", n > 0);
+    if ($("back-to-top")) $("back-to-top").classList.toggle("dock-up", n > 0);
   }
 
   function openOrderModal() {
@@ -5331,6 +5388,7 @@ button { cursor: pointer; border: none; background: none; }
     if ($("g-new-genre")) $("g-new-genre").value = "";
     renderFormGenres();
     if ($("code-status")) $("code-status").textContent = "";
+    if ($("img-upload-status")) $("img-upload-status").textContent = "";
     if ($("dup-warning")) { $("dup-warning").innerHTML = ""; $("dup-warning").classList.add("hidden"); }
     if ($("game-form-title")) $("game-form-title").textContent = "إضافة لعبة جديدة";
     if ($("g-submit-btn")) $("g-submit-btn").textContent = "+ إضافة اللعبة";
@@ -5493,6 +5551,123 @@ button { cursor: pointer; border: none; background: none; }
     return btoa(bin);
   }
 
+  // ===== تأكيد الحذف بضغطتين بدون alert/confirm =====
+  function requireConfirmClick(btn, confirmLabel) {
+    if (!btn) return true;
+    if (btn.dataset.confirmArmed === "1") {
+      btn.dataset.confirmArmed = "";
+      btn.classList.remove("confirming");
+      return true;
+    }
+    const origText = btn.textContent;
+    btn.dataset.confirmArmed = "1";
+    btn.textContent = confirmLabel || "تأكيد الحذف؟";
+    btn.classList.add("confirming");
+    toast("اضغط مرة أخرى خلال 3 ثوانٍ للتأكيد", true);
+    setTimeout(() => {
+      if (btn && btn.dataset.confirmArmed === "1") {
+        btn.dataset.confirmArmed = "";
+        btn.textContent = origText;
+        btn.classList.remove("confirming");
+      }
+    }, 3000);
+    return false;
+  }
+
+  // ===== رفع صورة اللعبة مباشرة إلى مجلد images/{folder}/ في GitHub =====
+  function compressImageToJpegBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة"));
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("ملف الصورة غير صالح"));
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const cv = document.createElement("canvas");
+          cv.width = w;
+          cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = cv.toDataURL("image/jpeg", 0.86);
+          resolve(dataUrl.split(",")[1] || "");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadImageFileToGithub(file) {
+    const cfg = loadGithubCfg();
+    const st = $("img-upload-status");
+    const lbl = $("g-gh-upload-lbl");
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      toast("أدخل واحفظ GitHub Token أولاً في تبويب (حفظ ونشر)", true);
+      if (st) st.textContent = "⚠️ يرجى حفظ إعدادات GitHub Token في تبويب (حفظ ونشر) أولاً.";
+      return;
+    }
+
+    const targetCatId = ($("g-cat") && $("g-cat").value) ? $("g-cat").value : adminCatId;
+    const cat = getCat(targetCatId);
+    const folder = cat ? cat.folder : "ps4";
+    const rawCode = ($("g-code") ? $("g-code").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") : "");
+    const rawTitle = ($("g-title") ? $("g-title").value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") : "");
+    const fileName = (rawCode || rawTitle || ("GAME_" + Date.now())) + ".jpg";
+    const relPath = "images/" + folder + "/" + fileName;
+
+    if (lbl) lbl.style.pointerEvents = "none";
+    if (st) st.textContent = "⏳ جارٍ تجهيز ورفع الصورة إلى " + relPath + " ...";
+
+    const apiBase = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + relPath.split("/").map(encodeURIComponent).join("/");
+    const headers = {
+      "Authorization": "Bearer " + cfg.token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    try {
+      const b64 = await compressImageToJpegBase64(file);
+      let sha = "";
+      const getRes = await fetch(apiBase + "?ref=" + encodeURIComponent(cfg.branch), { headers, cache: "no-store" });
+      if (getRes.ok) {
+        const info = await getRes.json();
+        sha = info && info.sha ? info.sha : "";
+      } else if (getRes.status !== 404) {
+        const errData = await getRes.json().catch(() => ({}));
+        throw new Error(errData.message || ("فشل التحقق (" + getRes.status + ")"));
+      }
+
+      const body = {
+        message: "رفع صورة اللعبة " + fileName,
+        content: b64,
+        branch: cfg.branch
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiBase, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || ("فشل رفع الصورة (" + putRes.status + ")"));
+      }
+
+      if ($("g-img")) $("g-img").value = relPath;
+      if (st) st.textContent = "✅ تم رفع الصورة بنجاح إلى: " + relPath;
+      toast("تم رفع الصورة إلى GitHub بنجاح ☁️✓");
+    } catch (err) {
+      const m = err && err.message ? err.message : "تعذر رفع الصورة";
+      if (st) st.textContent = "❌ فشل رفع الصورة: " + m;
+      toast("فشل رفع الصورة: " + m, true);
+    } finally {
+      if (lbl) lbl.style.pointerEvents = "";
+    }
+  }
+
   async function pushToGithub() {
     const cfg = readGithubForm();
     const st = $("gh-status");
@@ -5561,12 +5736,16 @@ button { cursor: pointer; border: none; background: none; }
     clone.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
     const dock = clone.querySelector("#order-dock");
     if (dock) dock.classList.remove("visible");
+    const backTop = clone.querySelector("#back-to-top");
+    if (backTop) backTop.classList.remove("visible", "dock-up");
     ["gh-token","gh-owner","gh-repo","gh-branch","gh-path"].forEach((id) => {
       const inp = clone.querySelector("#" + id);
       if (inp) { inp.value = ""; inp.removeAttribute("value"); }
     });
     const ghSt = clone.querySelector("#gh-status");
     if (ghSt) ghSt.textContent = "";
+    const imgSt = clone.querySelector("#img-upload-status");
+    if (imgSt) imgSt.textContent = "";
     ["toasts","cat-tabs","genre-strip","games-grid","admin-games-list","admin-cats-list","admin-themes-list"].forEach((id) => {
       const el = clone.querySelector("#" + id);
       if (el) el.innerHTML = "";
@@ -5601,6 +5780,8 @@ button { cursor: pointer; border: none; background: none; }
     } else if (act === "clear-search") {
       if ($("search-box")) $("search-box").value = "";
       renderCatalog();
+    } else if (act === "back-top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (act === "open-themes") {
       if ($("theme-list")) {
         $("theme-list").innerHTML = state.themes.map((t) =>
@@ -5727,6 +5908,7 @@ button { cursor: pointer; border: none; background: none; }
     } else if (act === "cancel-edit-cat") {
       cancelEditCat();
     } else if (act === "del-game") {
+      if (!requireConfirmClick(el, "تأكيد؟")) return;
       state.games = state.games.filter((g) => g.id !== id);
       selected.delete(id); saveState(); updateDock(); renderCatTabs(); renderCatalog(); renderAdminGames(); toast("تم حذف اللعبة");
     } else if (act === "move-cat") {
@@ -5742,6 +5924,7 @@ button { cursor: pointer; border: none; background: none; }
       toast(c.hidden ? "تم حجب الفئة" : "تم إظهار الفئة");
     } else if (act === "del-cat") {
       if (state.categories.length <= 1) { toast("يجب بقاء فئة واحدة على الأقل", true); return; }
+      if (!requireConfirmClick(el, "تأكيد؟")) return;
       state.categories = state.categories.filter((c) => c.id !== id);
       const fb = state.categories[0].id;
       state.games.forEach((g) => { if (g.categoryId === id) g.categoryId = fb; });
@@ -5756,6 +5939,7 @@ button { cursor: pointer; border: none; background: none; }
       state.settings.defaultThemeId = id; applyTheme(id); saveState(); renderAdminThemes(); toast("تم تعيين المظهر الافتراضي ✓");
     } else if (act === "del-theme") {
       if (state.themes.length <= 1) return;
+      if (!requireConfirmClick(el, "تأكيد؟")) return;
       state.themes = state.themes.filter((t) => t.id !== id);
       if (state.settings.defaultThemeId === id) state.settings.defaultThemeId = state.themes[0].id;
       saveState(); renderAdminThemes(); toast("تم حذف المظهر");
@@ -5781,6 +5965,7 @@ button { cursor: pointer; border: none; background: none; }
       if ($("gh-status")) $("gh-status").textContent = "تم مسح المفتاح من هذا الجهاز.";
       toast("تم مسح المفتاح من الجهاز");
     } else if (act === "reset-storage") {
+      if (!requireConfirmClick(el, "اضغط مرة أخرى للتأكيد!")) return;
       try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(SEED_VER_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(SORT_KEY); } catch (er) {}
       location.reload();
     }
@@ -5900,6 +6085,20 @@ button { cursor: pointer; border: none; background: none; }
       e.target.value = "";
     });
   }
+
+  if ($("g-gh-file")) {
+    $("g-gh-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      uploadImageFileToGithub(file);
+      e.target.value = "";
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    const btn = $("back-to-top");
+    if (btn) btn.classList.toggle("visible", window.scrollY > 360);
+  }, { passive: true });
 
   if ($("game-form")) {
     $("game-form").addEventListener("submit", (e) => {
