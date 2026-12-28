@@ -5,6 +5,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مكتب ميثم سوني | كتالوج الألعاب">
+<meta property="og:description" content="كتالوج ألعاب بلايستيشن — اختر ألعابك وأرسل القائمة فوراً">
 <title>مكتب ميثم سوني | كتالوج الألعاب</title>
 <style>
 /* ==========================================================================
@@ -680,7 +683,7 @@ button { cursor: pointer; border: none; background: none; }
 
 <script id="embedded-app-data" type="application/json">
 {
-  "dataVersion": 1798453328726,
+  "dataVersion": 1798453620093,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -721,6 +724,24 @@ button { cursor: pointer; border: none; background: none; }
       "surface": "#0b1124",
       "accent": "#00f0ff",
       "text": "#f0f9ff"
+    },
+    {
+      "id": "neonpink",
+      "name": "نيون سينث (وردي)",
+      "icon": "🌸",
+      "bg": "#090412",
+      "surface": "#150a26",
+      "accent": "#ff2a85",
+      "text": "#fdf2f8"
+    },
+    {
+      "id": "neongreen",
+      "name": "نيون ماتريكس (أخضر)",
+      "icon": "🔋",
+      "bg": "#030b07",
+      "surface": "#091a12",
+      "accent": "#00ff88",
+      "text": "#ecfdf5"
     },
     {
       "id": "psclassic",
@@ -4275,10 +4296,10 @@ button { cursor: pointer; border: none; background: none; }
 <div id="order-dock" class="order-dock">
   <div class="dock-inner">
     <div class="dock-left">
-      <div id="sel-count" class="dock-badge">7</div>
+      <div id="sel-count" class="dock-badge">2</div>
       <div>
         <div style="font-size:13px;font-weight:900">ألعاب مختارة</div>
-        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">حوالي ساعتين و 30 دقيقة</div>
+        <div id="sel-eta" style="font-size:11px;color:var(--muted);font-weight:700">حوالي 50 دقيقة</div>
       </div>
     </div>
     <div class="dock-right">
@@ -4299,18 +4320,22 @@ button { cursor: pointer; border: none; background: none; }
       <div class="row-item" style="background:var(--accent-soft);border-color:var(--accent)">
         <div>
           <div style="font-size:11px;color:var(--muted);font-weight:700">الوقت التقديري لاكتمال التنصيب</div>
-          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)">حوالي ساعتين و 30 دقيقة</div>
+          <div id="order-eta" style="font-size:15px;font-weight:900;color:var(--accent)">حوالي 50 دقيقة</div>
         </div>
         <span style="font-size:22px">⏱️</span>
       </div>
       <div class="panel" style="max-height:160px;overflow-y:auto">
         <div style="font-size:11px;color:var(--muted);font-weight:700">الألعاب المختارة (الأسماء فقط):</div>
-        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px"><div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ألعاب بلي 5 (1):</div><div style="padding-right:8px">1. Grand Theft Auto VI</div><div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ألعاب بلي 4 (6):</div><div style="padding-right:8px">1. Assetto Corsa Competizione</div><div style="padding-right:8px">2. Assetto Corsa Ultimate Edition</div><div style="padding-right:8px">3. Assassin's Creed® Unity</div><div style="padding-right:8px">4. Assassin's Creed® Syndicate</div><div style="padding-right:8px">5. Assassin's Creed® Rogue Remastered</div><div style="padding-right:8px">6. Call of Duty: Vanguard</div></div>
+        <div id="order-list" style="font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:4px"><div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ألعاب بلي 4 (2):</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:8px"><span class="truncate">1. ACE COMBAT™ 7: SKIES UNKNOWN</span><button type="button" class="btn btn-danger btn-xs" data-action="remove-order-game" data-id="g1798288062297" title="إزالة اللعبة">✕</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:8px"><span class="truncate">2. ARK: Survival Evolved</span><button type="button" class="btn btn-danger btn-xs" data-action="remove-order-game" data-id="g1798268078413" title="إزالة اللعبة">✕</button></div></div>
       </div>
       <form id="order-form" style="display:flex;flex-direction:column;gap:10px">
         <div>
           <label class="label" for="cust-name">الاسم *</label>
           <input id="cust-name" type="text" required="" class="input" placeholder="اكتب اسمك هنا">
+        </div>
+        <div>
+          <label class="label" for="cust-notes">ملاحظات (اختياري)</label>
+          <input id="cust-notes" type="text" class="input" placeholder="مثال: نوع الجهاز، هارد، أو ملاحظة للتنصيب">
         </div>
         <div class="grid-2">
           <button type="button" class="btn btn-sec btn-full" data-action="submit-order" data-id="copy">📋 نسخ القائمة</button>
@@ -4383,7 +4408,7 @@ button { cursor: pointer; border: none; background: none; }
         </button>
         <button type="button" class="admin-nav-btn" data-action="admin-tab" data-id="themes">
           <span class="admin-nav-left">🎨 <span>المظاهر</span></span>
-          <span id="nav-cnt-themes" class="admin-nav-cnt">3</span>
+          <span id="nav-cnt-themes" class="admin-nav-cnt">5</span>
         </button>
         <button type="button" class="admin-nav-btn" data-action="admin-tab" data-id="settings">
           <span class="admin-nav-left">⚙️ <span>إعدادات المحل</span></span>
@@ -4721,6 +4746,7 @@ button { cursor: pointer; border: none; background: none; }
   const SORT_KEY = "gameshop_editorial_v10_sort";
   const GH_CFG_KEY = "gameshop_editorial_v10_gh_cfg";
   const SEL_KEY = "gameshop_editorial_v10_sel";
+  const CUST_NAME_KEY = "gameshop_editorial_v10_cust_name";
   const DEFAULT_GENRES = ["أكشن ومغامرات","حرب وتصويب","عالم مفتوح","آر بي جي وسولز","رعب","رياضة","سباقات","قتال","ألغاز ومنصات","محاكاة واستراتيجية","أطفال وعائلي"];
   const LAYOUTS = ["1-wide", "2-portrait", "3-portrait"];
   const SORTS = ["newest", "alpha-asc", "alpha-desc"];
@@ -5221,6 +5247,10 @@ button { cursor: pointer; border: none; background: none; }
     if ($("hdr-name")) $("hdr-name").textContent = state.settings.shopName;
     if ($("hdr-desc")) $("hdr-desc").textContent = state.settings.shopDesc;
     document.title = state.settings.shopName + " | كتالوج الألعاب";
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogTitle) ogTitle.setAttribute("content", state.settings.shopName + " | كتالوج الألعاب");
+    if (ogDesc) ogDesc.setAttribute("content", state.settings.shopDesc || "كتالوج ألعاب بلايستيشن — اختر ألعابك وأرسل القائمة فوراً");
   }
 
   function renderCatTabs() {
@@ -5343,23 +5373,41 @@ button { cursor: pointer; border: none; background: none; }
   function openOrderModal() {
     const list = state.games.filter((g) => selected.has(g.id));
     if (!list.length) return;
+    if ($("cust-name") && !$("cust-name").value.trim()) {
+      try {
+        const savedName = localStorage.getItem(CUST_NAME_KEY);
+        if (savedName) $("cust-name").value = savedName;
+      } catch (e) {}
+    }
+    renderOrderModalList(list);
+    if ($("order-modal")) $("order-modal").classList.add("open");
+  }
+
+  function renderOrderModalList(list) {
     if ($("order-eta")) $("order-eta").textContent = formatEta(list.length);
     const groups = groupSelectedByCategory(list);
     if ($("order-list")) {
       $("order-list").innerHTML = groups.map((grp) =>
         '<div style="margin-top:4px;font-size:11.5px;color:var(--accent);font-weight:900">🎮 ' + esc(grp.name) + ' (' + grp.games.length + '):</div>' +
-        grp.games.map((g, i) => '<div style="padding-right:8px">' + (i + 1) + '. ' + esc(g.title) + '</div>').join("")
+        grp.games.map((g, i) =>
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:8px">' +
+            '<span class="truncate">' + (i + 1) + '. ' + esc(g.title) + '</span>' +
+            '<button type="button" class="btn btn-danger btn-xs" data-action="remove-order-game" data-id="' + esc(g.id) + '" title="إزالة اللعبة">✕</button>' +
+          '</div>'
+        ).join("")
       ).join("");
     }
-    if ($("order-modal")) $("order-modal").classList.add("open");
   }
 
   function sendOrder(mode) {
     const nameEl = $("cust-name");
     const name = nameEl ? nameEl.value.trim() : "";
     if (!name) { toast("يرجى كتابة الاسم أولاً", true); if (nameEl) nameEl.focus(); return; }
+    const notes = $("cust-notes") ? $("cust-notes").value.trim() : "";
     const list = state.games.filter((g) => selected.has(g.id));
     if (!list.length) return;
+
+    try { localStorage.setItem(CUST_NAME_KEY, name); } catch (e) {}
 
     // نص الطلب: الاسم + أسماء الألعاب مجمّعة حسب الجهاز (بدون أكواد أو أحجام) + الوقت التقديري
     const groups = groupSelectedByCategory(list);
@@ -5369,6 +5417,7 @@ button { cursor: pointer; border: none; background: none; }
       grp.games.forEach((g, i) => { msg += (i + 1) + ". " + g.title + "\n"; });
       msg += "\n";
     });
+    if (notes) msg += "ملاحظات: " + notes + "\n";
     msg += "الوقت التقديري لاكتمال التنصيب: " + formatEta(list.length);
 
     if ($("order-modal")) $("order-modal").classList.remove("open");
@@ -6117,6 +6166,19 @@ button { cursor: pointer; border: none; background: none; }
       selected.clear(); saveSelection(); updateDock(); renderCatalog();
     } else if (act === "open-order") {
       openOrderModal();
+    } else if (act === "remove-order-game") {
+      selected.delete(id);
+      saveSelection();
+      updateDock();
+      renderCatalog();
+      const remaining = state.games.filter((g) => selected.has(g.id));
+      if (!remaining.length) {
+        if ($("order-modal")) $("order-modal").classList.remove("open");
+        toast("تمت إزالة جميع الألعاب من القائمة");
+      } else {
+        renderOrderModalList(remaining);
+        toast("تمت إزالة اللعبة من القائمة");
+      }
     } else if (act === "submit-order") {
       sendOrder(id);
     } else if (act === "admin-tab") {
