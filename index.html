@@ -563,6 +563,7 @@ button { cursor: pointer; border: none; background: none; }
       </div>
     </div>
     <div class="top-actions">
+      <button type="button" class="sq-btn" data-action="share-link" title="نسخ رابط القسم أو البحث">🔗 <span class="hide-xs">مشاركة</span></button>
       <button type="button" class="sq-btn" data-action="open-themes" title="تغيير المظهر">🎨 <span class="hide-xs">المظهر</span></button>
       <button type="button" class="sq-btn" data-action="open-admin" title="لوحة الإدارة">🔒 <span class="hide-xs">الإدارة</span></button>
     </div>
@@ -678,7 +679,7 @@ button { cursor: pointer; border: none; background: none; }
     <div class="modal-body">
       <p style="font-size:12px;color:var(--muted);text-align:center">أدخل رمز المرور للولوج الى الإعدادات</p>
       <form id="pin-form" style="display:flex;flex-direction:column;gap:10px">
-        <input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="******" style="text-align:center;font-size:20px;letter-spacing:6px">
+        <input id="pin-input" type="password" inputmode="text" class="input" placeholder="******" style="text-align:center;font-size:20px;letter-spacing:6px">
         <div id="pin-err" class="hidden" style="color:#ff6b84;font-size:12px;text-align:center;font-weight:800">الرمز السري غير صحيح</div>
         <button type="submit" class="btn btn-accent btn-full">دخول</button>
       </form>
@@ -956,7 +957,7 @@ button { cursor: pointer; border: none; background: none; }
               </div>
               <div>
                 <label class="label" for="s-pin">الرمز السري للإدارة (يُفضل 6 أرقام فأكثر)</label>
-                <input id="s-pin" type="text" inputmode="numeric" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="اتركه فارغاً للإبقاء على الرمز الحالي">
+                <input id="s-pin" type="text" inputmode="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="اتركه فارغاً للإبقاء على الرمز الحالي">
               </div>
             </div>
 
@@ -1088,6 +1089,20 @@ button { cursor: pointer; border: none; background: none; }
     BLES01659:{t:"Need for Speed: Most Wanted",g:"سباقات"}, BLES00909:{t:"God of War III",g:"أكشن ومغامرات"},
     BCES01584:{t:"The Last of Us",g:"أكشن ومغامرات"}, BLES00680:{t:"Red Dead Redemption",g:"عالم مفتوح"}
   };
+
+  const NEON_PAIR = { neonpink: "#00f0ff", neongreen: "#00e5ff" };
+  function getLS(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function setLS(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function delLS(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -1400,7 +1415,7 @@ button { cursor: pointer; border: none; background: none; }
     return normalize(SEED, SEED);
   }
   function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    setLS(STORE_KEY, JSON.stringify(state));
   }
 
   function loadSelection() {
@@ -1414,7 +1429,7 @@ button { cursor: pointer; border: none; background: none; }
     } catch (e) { return new Set(); }
   }
   function saveSelection() {
-    try { localStorage.setItem(SEL_KEY, JSON.stringify(Array.from(selected))); } catch (e) {}
+    setLS(SEL_KEY, JSON.stringify(Array.from(selected)));
   }
 
   function updateGameImgPreview() {
@@ -1483,7 +1498,7 @@ button { cursor: pointer; border: none; background: none; }
     r.setProperty("--accent-text", isLight(t.accent) ? "#041018" : "#ffffff");
     r.setProperty("--accent-soft", "rgba(" + accRgb.r + "," + accRgb.g + "," + accRgb.b + "," + (lightBg ? "0.12" : "0.16") + ")");
     r.setProperty("--accent-glow", "rgba(" + accRgb.r + "," + accRgb.g + "," + accRgb.b + "," + (lightBg ? "0.18" : "0.44") + ")");
-    r.setProperty("--neon-2", lightBg ? t.accent : (t.id === "neonpink" ? "#00f0ff" : (t.id === "neongreen" ? "#00e5ff" : "#d946ef")));
+    r.setProperty("--neon-2", lightBg ? t.accent : (NEON_PAIR[t.id] || "#d946ef"));
     r.setProperty("--neon-2-soft", lightBg ? "rgba(0,0,0,0.02)" : "rgba(217,70,239,0.14)");
     r.setProperty("--grid-line", lightBg ? "rgba(0,0,0,0.035)" : "rgba(" + accRgb.r + "," + accRgb.g + "," + accRgb.b + ",0.045)");
     r.setProperty("--text", t.text);
@@ -1697,7 +1712,7 @@ button { cursor: pointer; border: none; background: none; }
     const list = state.games.filter((g) => selected.has(g.id));
     if (!list.length) return;
 
-    try { localStorage.setItem(CUST_NAME_KEY, name); } catch (e) {}
+    setLS(CUST_NAME_KEY, name);
 
     const groups = groupSelectedByCategory(list);
     let msg = "الاسم: " + name + "\n\n";
@@ -2121,7 +2136,7 @@ button { cursor: pointer; border: none; background: none; }
   }
 
   function saveGithubCfg(cfg) {
-    try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    setLS(GH_CFG_KEY, JSON.stringify(cfg));
   }
 
   function fillGithubForm() {
@@ -2308,7 +2323,7 @@ button { cursor: pointer; border: none; background: none; }
       }
 
       saveState();
-      try { localStorage.setItem(SEED_VER_KEY, getSeedFingerprint(state)); } catch (e) {}
+      setLS(SEED_VER_KEY, getSeedFingerprint(state));
       if (st) st.textContent = "✅ تم تحديث " + targetPath + " على GitHub بنجاح! سيتحدث الموقع للزبائن خلال 1-2 دقيقة.";
       toast("تم النشر إلى GitHub بنجاح 🚀");
     } catch (err) {
@@ -2355,11 +2370,13 @@ button { cursor: pointer; border: none; background: none; }
     const img = e.target;
     if (!img || img.tagName !== "IMG" || !img.dataset.fbImg) return;
     const step = Number(img.dataset.step || "0");
-    const src = img.getAttribute("src") || "";
-    if (src.startsWith("images/") && step < 3) {
+    const rawSrc = img.getAttribute("src") || "";
+    const [basePath, query] = rawSrc.split("?");
+    if (basePath.startsWith("images/") && step < 3) {
       const exts = [".png", ".webp", ".JPG"];
       img.dataset.step = String(step + 1);
-      img.src = src.replace(/\.(jpg|jpeg|png|webp|JPG)$/i, "") + exts[step];
+      const cleanBase = basePath.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+      img.src = cleanBase + exts[step] + (query ? "?" + query : "");
     } else {
       img.style.display = "none";
     }
@@ -2377,6 +2394,14 @@ button { cursor: pointer; border: none; background: none; }
 
     if (act === "close-modals") {
       closeAllModals();
+    } else if (act === "share-link") {
+      const url = new URL(location.href);
+      url.search = "";
+      if (activeCatId) url.searchParams.set("cat", activeCatId);
+      if (activeGenre && activeGenre !== "الكل") url.searchParams.set("genre", activeGenre);
+      const q = $("search-box") ? $("search-box").value.trim() : "";
+      if (q) url.searchParams.set("q", q);
+      copyStr(url.toString(), "تم نسخ رابط المشاركة بنجاح 🔗✓");
     } else if (act === "clear-search") {
       if ($("search-box")) $("search-box").value = "";
       renderCatalog();
@@ -2393,7 +2418,7 @@ button { cursor: pointer; border: none; background: none; }
       openModal($("theme-modal"));
     } else if (act === "pick-theme") {
       applyTheme(id);
-      try { localStorage.setItem(THEME_KEY, id); } catch (er) {}
+      setLS(THEME_KEY, id);
       closeAllModals();
       toast("تم تغيير المظهر ✓");
     } else if (act === "open-admin") {
@@ -2423,12 +2448,13 @@ button { cursor: pointer; border: none; background: none; }
       toast("تمت إعادة تصنيف " + updated + " لعبة بتصنيفات متعددة ✓");
     } else if (act === "set-layout") {
       applyLayout(id);
-      try { localStorage.setItem(LAYOUT_KEY, id); } catch (er) {}
+      setLS(LAYOUT_KEY, id);
       renderCatalog();
     } else if (act === "toggle-game") {
       const isNowSel = !selected.has(id);
       if (isNowSel) selected.add(id); else selected.delete(id);
       saveSelection(); updateDock();
+      if (navigator.vibrate) navigator.vibrate(15);
       const card = Array.from(document.querySelectorAll(".poster-card")).find((c) => c.dataset.id === id);
       if (card) {
         card.classList.toggle("selected", isNowSel);
@@ -2438,9 +2464,12 @@ button { cursor: pointer; border: none; background: none; }
         const existingBadge = card.querySelector(".check-badge");
         if (isNowSel && !existingBadge && topEl) topEl.insertAdjacentHTML("beforeend", '<span class="check-badge">✓</span>');
         else if (!isNowSel && existingBadge) existingBadge.remove();
+        card.style.transform = "scale(0.96)";
+        setTimeout(() => { card.style.transform = ""; }, 120);
       } else {
         renderCatalog();
       }
+      toast(isNowSel ? "تمت الإضافة للقائمة (" + selected.size + ")" : "تمت الإزالة من القائمة");
     } else if (act === "clear-sel") {
       selected.clear(); saveSelection(); updateDock(); renderCatalog();
     } else if (act === "open-order") {
@@ -2590,7 +2619,7 @@ button { cursor: pointer; border: none; background: none; }
       if ($("gh-status")) $("gh-status").textContent = "✓ تم حفظ إعدادات GitHub على هذا الجهاز فقط.";
       toast("تم حفظ إعدادات GitHub محلياً ✓");
     } else if (act === "clear-github") {
-      try { localStorage.removeItem(GH_CFG_KEY); } catch (er) {}
+      delLS(GH_CFG_KEY);
       fillGithubForm(); updateAdminBadges();
       if ($("gh-status")) $("gh-status").textContent = "تم مسح المفتاح من هذا الجهاز.";
       toast("تم مسح المفتاح من الجهاز");
@@ -2615,7 +2644,7 @@ button { cursor: pointer; border: none; background: none; }
   if ($("sort-select")) {
     $("sort-select").addEventListener("change", (e) => {
       applySort(e.target.value);
-      try { localStorage.setItem(SORT_KEY, activeSort); } catch (er) {}
+      setLS(SORT_KEY, activeSort);
       renderCatalog();
     });
   }
@@ -2888,13 +2917,9 @@ button { cursor: pointer; border: none; background: none; }
         if (extData && Array.isArray(extData.games)) {
           state = normalize(extData, extData);
           const fp = getSeedFingerprint(extData);
-          const savedFp = localStorage.getItem(SEED_VER_KEY);
-          if (savedFp !== fp) {
-            localStorage.removeItem(STORE_KEY);
-            localStorage.setItem(SEED_VER_KEY, fp);
-          } else {
-            const saved = localStorage.getItem(STORE_KEY);
-            if (saved) state = normalize(JSON.parse(saved), extData);
+          if (getLS(SEED_VER_KEY) !== fp) {
+            delLS(STORE_KEY);
+            setLS(SEED_VER_KEY, fp);
           }
         }
       } else {
@@ -2904,15 +2929,19 @@ button { cursor: pointer; border: none; background: none; }
       state = loadState();
     }
     selected = loadSelection();
-    let savedTheme = null, savedLayout = null, savedSort = null;
-    try {
-      savedTheme = localStorage.getItem(THEME_KEY);
-      savedLayout = localStorage.getItem(LAYOUT_KEY);
-      savedSort = localStorage.getItem(SORT_KEY);
-    } catch (e) {}
+    const savedTheme = getLS(THEME_KEY);
+    const savedLayout = getLS(LAYOUT_KEY);
+    const savedSort = getLS(SORT_KEY);
     applyTheme(savedTheme || state.settings.defaultThemeId);
     applyLayout(savedLayout || state.settings.defaultLayout);
     applySort(savedSort || state.settings.defaultSort);
+    const params = new URLSearchParams(location.search);
+    const urlCat = params.get("cat");
+    const urlGenre = params.get("genre");
+    const urlQ = params.get("q");
+    if (urlCat && state.categories.some((c) => c.id === urlCat && !c.hidden)) activeCatId = urlCat;
+    if (urlGenre) activeGenre = urlGenre;
+    if (urlQ && $("search-box")) $("search-box").value = urlQ;
     enableMouseHorizontalScroll($("genre-strip"));
     enableMouseHorizontalScroll($("cat-tabs"));
     renderHeader();
