@@ -1137,7 +1137,7 @@ button { cursor: pointer; border: none; background: none; }
               </div>
               <div>
                 <label class="label" for="gh-path">مسار الملف</label>
-                <input id="gh-path" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="index.html">
+                <input id="gh-path" type="text" dir="ltr" class="input" style="text-align:left;font-family:monospace" placeholder="data.json">
               </div>
             </div>
             <div>
@@ -1268,11 +1268,19 @@ button { cursor: pointer; border: none; background: none; }
 
   function normalize(raw, fb) {
     const s = raw && typeof raw === "object" ? raw : {};
-    const fs = fb.settings || {};
+    const fs = (fb && fb.settings) || {};
     const rs = s.settings && typeof s.settings === "object" ? s.settings : {};
-    const themes = Array.isArray(s.themes) && s.themes.length ? s.themes : (fb.themes || []);
-    const cats = Array.isArray(s.categories) && s.categories.length ? s.categories : (fb.categories || []);
-    const games = Array.isArray(s.games) ? s.games : (fb.games || []);
+    const themes = Array.isArray(s.themes) && s.themes.length
+      ? s.themes
+      : (Array.isArray(fb && fb.themes) && fb.themes.length
+        ? fb.themes
+        : [{ id: "neoncyan", name: "نيون سايبر (سماوي)", icon: "⚡", bg: "#05070f", surface: "#0b1124", accent: "#00f0ff", text: "#f0f9ff" }]);
+    const cats = Array.isArray(s.categories) && s.categories.length
+      ? s.categories
+      : (Array.isArray(fb && fb.categories) && fb.categories.length
+        ? fb.categories
+        : [{ id: "ps4", name: "ألعاب بلي 4", folder: "ps4", hidden: false, imgW: 512, imgH: 512, imgFit: "cover", imgAuto: false }]);
+    const games = Array.isArray(s.games) ? s.games : (Array.isArray(fb && fb.games) ? fb.games : []);
 
     const cleanCats = cats.map((c, i) => ({
       id: String(c.id || "cat" + i),
@@ -1319,31 +1327,34 @@ button { cursor: pointer; border: none; background: none; }
       };
     });
 
+    const cleanThemes = themes.map((t, i) => ({
+      id: String(t.id || "t" + i),
+      name: String(t.name || "مظهر"),
+      icon: String(t.icon || "⚡"),
+      bg: String(t.bg || "#05070f"),
+      surface: String(t.surface || t.card || "#0b1124"),
+      accent: String(t.accent || "#00f0ff"),
+      text: String(t.text || "#f0f9ff")
+    }));
+
     return {
-      dataVersion: Number(s.dataVersion || fb.dataVersion || 1),
+      dataVersion: Number(s.dataVersion || (fb && fb.dataVersion) || 1),
       genres: Array.from(genreSet),
       settings: {
         shopName: String(rs.shopName || fs.shopName || "مركز الألعاب الاحترافي"),
         shopDesc: String(rs.shopDesc || fs.shopDesc || ""),
         whatsapp: String(rs.whatsapp || fs.whatsapp || "9647XXXXXXXXX"),
-        adminPin: String(rs.adminPin || fs.adminPin || "1234"),
+        adminPinHash: String(rs.adminPinHash || fs.adminPinHash || ""),
+        adminPin: String(rs.adminPin || fs.adminPin || ""),
         defaultLayout: LAYOUTS.includes(rs.defaultLayout) ? rs.defaultLayout : "3-portrait",
         allowCustomerLayout: rs.allowCustomerLayout !== false,
         defaultSort: SORTS.includes(rs.defaultSort) ? rs.defaultSort : "alpha-asc",
         allowCustomerSort: rs.allowCustomerSort !== false,
         minsPerGame: clamp(rs.minsPerGame, 1, 180, 20),
         prepMins: clamp(rs.prepMins, 0, 120, 10),
-        defaultThemeId: themes.some((t) => t.id === rs.defaultThemeId) ? rs.defaultThemeId : themes[0].id
+        defaultThemeId: cleanThemes.some((t) => t.id === rs.defaultThemeId) ? rs.defaultThemeId : cleanThemes[0].id
       },
-      themes: themes.map((t, i) => ({
-        id: String(t.id || "t" + i),
-        name: String(t.name || "مظهر"),
-        icon: String(t.icon || "⚡"),
-        bg: String(t.bg || "#05070f"),
-        surface: String(t.surface || t.card || "#0b1124"),
-        accent: String(t.accent || "#00f0ff"),
-        text: String(t.text || "#f0f9ff")
-      })),
+      themes: cleanThemes,
       categories: cleanCats,
       games: cleanGames
     };
@@ -2288,7 +2299,7 @@ button { cursor: pointer; border: none; background: none; }
 
   // ===== إعدادات والنشر المباشر إلى GitHub API (المفتاح يُحفظ محلياً فقط) =====
   function loadGithubCfg() {
-    const def = { owner: "namariq92", repo: "list", branch: "main", path: "index.html", token: "" };
+    const def = { owner: "namariq92", repo: "list", branch: "main", path: "data.json", token: "" };
     try {
       const raw = localStorage.getItem(GH_CFG_KEY);
       if (raw) {
@@ -2469,12 +2480,13 @@ button { cursor: pointer; border: none; background: none; }
       if (st) st.textContent = "⚠️ الحقول المطلوبة ناقصة (المستخدم، المستودع، والمفتاح).";
       return;
     }
+    const targetPath = cfg.path || "data.json";
     saveGithubCfg(cfg);
 
     if (btn) { btn.disabled = true; btn.textContent = "⏳ جارٍ النشر إلى GitHub..."; }
     if (st) st.textContent = "⏳ جارٍ الاتصال بمستودع GitHub...";
 
-    const apiBase = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + cfg.path.split("/").map(encodeURIComponent).join("/");
+    const apiBase = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + targetPath.split("/").map(encodeURIComponent).join("/");
     const headers = {
       "Authorization": "Bearer " + cfg.token,
       "Accept": "application/vnd.github+json",
@@ -2492,11 +2504,15 @@ button { cursor: pointer; border: none; background: none; }
         throw new Error(errData.message || ("فشل القراءة (" + getRes.status + ")"));
       }
 
-      if (st) st.textContent = "⏳ جارٍ رفع ملف " + cfg.path + " المحدّث...";
-      const htmlText = buildExportHtml();
+      if (st) st.textContent = "⏳ جارٍ رفع ملف " + targetPath + " المحدّث...";
+      state.dataVersion = Date.now();
+      const fileContent = targetPath.toLowerCase().endsWith(".json")
+        ? JSON.stringify(state, null, 2)
+        : buildExportHtml();
+
       const body = {
         message: "تحديث كتالوج الألعاب (" + state.games.length + " لعبة)",
-        content: utf8ToBase64(htmlText),
+        content: utf8ToBase64(fileContent),
         branch: cfg.branch
       };
       if (sha) body.sha = sha;
@@ -2508,8 +2524,8 @@ button { cursor: pointer; border: none; background: none; }
       }
 
       saveState();
-      try { localStorage.setItem(SEED_VER_KEY, String(state.dataVersion) + ":" + String(state.games.length)); } catch (e) {}
-      if (st) st.textContent = "✅ تم التحديث على GitHub بنجاح! سيتحدث الموقع للزبائن خلال 1-2 دقيقة.";
+      try { localStorage.setItem(SEED_VER_KEY, getSeedFingerprint(state)); } catch (e) {}
+      if (st) st.textContent = "✅ تم تحديث " + targetPath + " على GitHub بنجاح! سيتحدث الموقع للزبائن خلال 1-2 دقيقة.";
       toast("تم النشر إلى GitHub بنجاح 🚀");
     } catch (err) {
       const m = err && err.message ? err.message : "تعذر الاتصال بـ GitHub";
