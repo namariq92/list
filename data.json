@@ -1,5 +1,5 @@
 {
-  "dataVersion": 1798540734412,
+  "dataVersion": 1798541206927,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -36,24 +36,6 @@
       "surface": "#0b1124",
       "accent": "#00f0ff",
       "text": "#f0f9ff"
-    },
-    {
-      "id": "neonpink",
-      "name": "نيون سينث (وردي)",
-      "icon": "🌸",
-      "bg": "#090412",
-      "surface": "#150a26",
-      "accent": "#ff2a85",
-      "text": "#fdf2f8"
-    },
-    {
-      "id": "neongreen",
-      "name": "نيون ماتريكس (أخضر)",
-      "icon": "🔋",
-      "bg": "#030b07",
-      "surface": "#091a12",
-      "accent": "#00ff88",
-      "text": "#ecfdf5"
     },
     {
       "id": "psclassic",
