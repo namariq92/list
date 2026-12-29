@@ -1,5 +1,5 @@
 {
-  "dataVersion": 1798545654796,
+  "dataVersion": 1798546447871,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -94,6 +94,41 @@
     }
   ],
   "games": [
+    {
+      "id": "g1798546410932",
+      "title": "Far Cry® 3 Classic Edition",
+      "code": "CUSA10326",
+      "categoryId": "ps4",
+      "genre": "حرب وتصويب",
+      "genres": [
+        "حرب وتصويب",
+        "عالم مفتوح",
+        "أكشن ومغامرات"
+      ],
+      "image": "images/ps4/CUSA10326.jpg"
+    },
+    {
+      "id": "g1798546374710",
+      "title": "Outlast Trinity",
+      "code": "CUSA07742",
+      "categoryId": "ps4",
+      "genre": "رعب",
+      "genres": [
+        "رعب"
+      ],
+      "image": "images/ps4/CUSA07742.jpg"
+    },
+    {
+      "id": "g1798546273462",
+      "title": "Minecraft: Story Mode",
+      "code": "CUSA06409",
+      "categoryId": "ps4",
+      "genre": "أطفال وعائلي",
+      "genres": [
+        "أطفال وعائلي"
+      ],
+      "image": "images/ps4/CUSA06409.jpg"
+    },
     {
       "id": "g1798545599765",
       "title": "Minecraft Dungeons",
