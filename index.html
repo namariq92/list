@@ -3733,10 +3733,12 @@ button { cursor: pointer; border: none; background: none; }
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 <button type="button" class="btn btn-warn btn-xs" data-action="check-missing-images">🖼️ فحص الصور الناقصة</button>
+                <button type="button" class="btn btn-accent btn-xs" data-action="compare-github-images">☁️ مقارنة صور GitHub</button>
                 <button type="button" class="btn btn-sec btn-xs" data-action="reclassify-all">✨ إعادة تصنيف الكل (متعدد)</button>
               </div>
             </div>
             <div id="missing-images-report" class="panel hidden" style="border-color:var(--warn);background:rgba(245,158,11,0.08)"></div>
+            <div id="github-compare-report" class="panel hidden" style="border-color:var(--accent);background:var(--accent-soft)"></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <input id="admin-game-search" type="text" class="input" style="flex:1;min-width:150px" placeholder="🔍 ابحث بالاسم أو الكود داخل هذه الفئة...">
               <select id="admin-game-sort" class="select" style="width:auto;min-width:140px">
@@ -5434,6 +5436,20 @@ button { cursor: pointer; border: none; background: none; }
       checkMissingImages();
     } else if (act === "close-missing-report") {
       if ($("missing-images-report")) $("missing-images-report").classList.add("hidden");
+    } else if (act === "compare-github-images") {
+      compareGithubImages();
+    } else if (act === "close-gh-compare-report") {
+      if ($("github-compare-report")) $("github-compare-report").classList.add("hidden");
+    } else if (act === "prefill-gh-game") {
+      const [catId, code, relPath] = id.split("|");
+      setGameFormVisible(true);
+      cancelEdit();
+      if ($("g-cat") && catId) $("g-cat").value = catId;
+      if ($("g-code")) $("g-code").value = code || "";
+      if ($("g-img")) $("g-img").value = relPath || "";
+      updateGameImgPreview();
+      if (code) lookupGameByCode(code, false);
+      if ($("admin-body")) $("admin-body").scrollTop = 0;
     } else if (act === "reclassify-all") {
       let updated = 0;
       state.games.forEach((g) => {
@@ -6063,6 +6079,104 @@ button { cursor: pointer; border: none; background: none; }
         ).join("") +
       '</div>';
     toast("تم العثور على " + missing.length + " صورة ناقصة", true);
+  }
+
+
+  async function compareGithubImages() {
+    const reportBox = $("github-compare-report");
+    if (!reportBox) return;
+
+    const cfg = loadGithubCfg();
+    if (!cfg.owner || !cfg.repo) {
+      toast("أدخل اسم المستخدم والمستودع في تبويب (حفظ ونشر) أولاً", true);
+      switchAdminTab("export");
+      return;
+    }
+
+    const cat = getCat(adminCatId);
+    const folder = cat ? cat.folder : "ps4";
+    const apiPath = "images/" + folder;
+    const url = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) +
+      "/contents/" + apiPath.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(cfg.branch || "main");
+
+    const headers = { "Accept": "application/vnd.github+json" };
+    if (cfg.token) headers["Authorization"] = "Bearer " + cfg.token;
+
+    reportBox.classList.remove("hidden");
+    reportBox.style.borderColor = "var(--accent)";
+    reportBox.style.background = "var(--accent-soft)";
+    reportBox.innerHTML = '<div style="font-size:12px;font-weight:800;color:var(--accent)">⏳ جارٍ جلب قائمة الصور من GitHub (' + esc(apiPath) + ')...</div>';
+
+    try {
+      const res = await fetch(url, { headers, cache: "no-store" });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || ("HTTP " + res.status));
+      }
+      const items = await res.json();
+      if (!Array.isArray(items)) {
+        throw new Error("المسار ليس مجلداً أو لا توجد ملفات");
+      }
+
+      const imgFiles = items.filter((it) => it && it.type === "file" && /\.(jpg|jpeg|png|webp)$/i.test(it.name));
+      const gamesInCat = state.games.filter((g) => g.categoryId === adminCatId);
+
+      // بناء مجموعة من المسارات والأكواد المسجلة محلياً للمقارنة
+      const registeredPaths = new Set();
+      const registeredCodes = new Set();
+      gamesInCat.forEach((g) => {
+        const p = (resolveImg(g) || "").split("?")[0].replace(/\\/g, "/").toLowerCase();
+        if (p) registeredPaths.add(p);
+        if (g.code) registeredCodes.add(g.code.trim().toUpperCase());
+      });
+
+      const unadded = imgFiles.filter((it) => {
+        const rel = (apiPath + "/" + it.name).toLowerCase();
+        const stem = it.name.replace(/\.[^.]+$/, "").trim().toUpperCase();
+        return !registeredPaths.has(rel) && !registeredCodes.has(stem);
+      });
+
+      if (!unadded.length) {
+        reportBox.style.borderColor = "var(--success)";
+        reportBox.style.background = "rgba(0,255,136,0.08)";
+        reportBox.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+            '<strong style="font-size:12.5px;color:#34d399">✅ ممتاز! كل الصور في ' + esc(apiPath) + ' (' + imgFiles.length + ' صورة) مسجلة في الموقع.</strong>' +
+            '<button type="button" class="btn btn-sec btn-xs" data-action="close-gh-compare-report">إخفاء</button>' +
+          '</div>';
+        toast("كل صور GitHub في هذه الفئة مسجلة ✓");
+        return;
+      }
+
+      reportBox.style.borderColor = "var(--accent)";
+      reportBox.style.background = "var(--accent-soft)";
+      reportBox.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">' +
+          '<strong style="font-size:12.5px;color:var(--accent)">☁️ وُجد ' + unadded.length + ' صورة في GitHub غير مضافة في (' + esc(cat ? cat.name : folder) + ') — إجمالي صور المجلد: ' + imgFiles.length + '</strong>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="close-gh-compare-report">إخفاء</button>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto">' +
+          unadded.map((it) => {
+            const rel = apiPath + "/" + it.name;
+            const stem = it.name.replace(/\.[^.]+$/, "").trim().toUpperCase();
+            return '<div class="row-item" style="padding:6px 9px;font-size:11.5px">' +
+              '<div class="truncate" style="flex:1;direction:ltr;text-align:left;font-family:monospace"><strong>' + esc(it.name) + '</strong></div>' +
+              '<button type="button" class="btn btn-accent btn-xs" data-action="prefill-gh-game" data-id="' + esc(adminCatId + "|" + stem + "|" + rel) + '">+ إضافة سريعة</button>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+      toast("تم العثور على " + unadded.length + " صورة غير مضافة في GitHub");
+    } catch (err) {
+      const m = err && err.message ? err.message : "تعذر جلب القائمة";
+      reportBox.style.borderColor = "var(--danger)";
+      reportBox.style.background = "rgba(255,59,92,0.1)";
+      reportBox.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+          '<strong style="font-size:12px;color:#fca5a5">❌ فشل جلب الصور من GitHub: ' + esc(m) + '</strong>' +
+          '<button type="button" class="btn btn-sec btn-xs" data-action="close-gh-compare-report">إخفاء</button>' +
+        '</div>';
+      toast("فشل مقارنة صور GitHub: " + m, true);
+    }
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
