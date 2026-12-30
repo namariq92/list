@@ -4719,11 +4719,19 @@ button { cursor: pointer; border: none; background: none; }
     closeAllModals();
 
     if (mode === "copy") {
-      copyStr(msg, "تم نسخ القائمة بنجاح ✓");
+      copyStr(msg, "تم نسخ القائمة وتصفير السلة بنجاح ✓");
     } else {
       const phone = state.settings.whatsapp.replace(/[^0-9]/g, "");
       window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+      toast("تم فتح واتساب وتصفير السلة ✓");
     }
+
+    // تصفير السلة وحفظها وتحديث الواجهة بعد إرسال أو نسخ القائمة
+    selected.clear();
+    saveSelection();
+    updateDock();
+    renderCatalog();
+    if ($("cust-notes")) $("cust-notes").value = "";
   }
 
   async function fetchWithTimeout(url, ms) {
