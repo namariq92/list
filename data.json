@@ -1,5 +1,5 @@
 {
-  "dataVersion": 1798547988811,
+  "dataVersion": 1798628225527,
   "genres": [
     "أكشن ومغامرات",
     "حرب وتصويب",
@@ -959,7 +959,7 @@
     },
     {
       "id": "g1798352806990",
-      "title": "BATMAN: ARKHAM KNIGHT",
+      "title": "Batman Arkham Knight",
       "code": "CUSA00133",
       "categoryId": "ps4",
       "genre": "أكشن ومغامرات",
@@ -971,7 +971,7 @@
     },
     {
       "id": "g1798352761908",
-      "title": "Batman: Return to Arkham",
+      "title": "Batman Arkham City",
       "code": "CUSA02000",
       "categoryId": "ps4",
       "genre": "أكشن ومغامرات",
